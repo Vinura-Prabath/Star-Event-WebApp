@@ -1,0 +1,330 @@
+﻿@model EventTicketing.Models.Booking
+@{
+    ViewData["Title"] = "E-Ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card ticket-card shadow-xl border-0 overflow-hidden">
+            <div class="card-header bg-gradient-purple text-white text-center py-5 position-relative overflow-hidden">
+                <div class="gradient-overlay"></div>
+                <h2 class="mb-2 fw-bold position-relative"><i class="fas fa-ticket-alt me-2"></i> E-TICKET</h2>
+                <p class="mb-0 opacity-90 fw-medium">Event Ticketing System</p>
+                <div class="wave-pattern"></div>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <div class="row mb-5 align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="text-gradient-primary mb-3 fw-bold lh-1">@Model.Event.Title</h1>
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <h6 class="fw-bold text-muted mb-2">EVENT DATE & TIME</h6>
+                                <p class="h6 mb-1 fw-semibold">@Model.Event.StartDate.ToString("dddd, MMMM dd, yyyy")</p>
+                                <p class="text-muted mb-0">@Model.Event.StartDate.ToString("hh:mm tt") - @Model.Event.EndDate.ToString("hh:mm tt")</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h6 class="fw-bold text-muted mb-2">VENUE</h6>
+                                <p class="h6 mb-1 fw-semibold">@Model.Event.Venue.Name</p>
+                                <p class="text-muted mb-0">@Model.Event.Venue.FullAddress</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.Event.ImageUrl))
+                        {
+                            <img src="@Model.Event.ImageUrl" class="img-fluid rounded-3 shadow-sm" alt="@Model.Event.Title" style="max-height: 180px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-gradient-light rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="height: 180px;">
+                                <i class="fas fa-calendar-alt fa-4x text-muted opacity-75"></i>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="row ticket-details g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-4 bg-light-subtle">
+                            <h6 class="fw-bold text-muted mb-3"><i class="fas fa-user me-2"></i>TICKET HOLDER</h6>
+                            <p class="h5 fw-bold text-dark mb-1">@Model.User.FullName</p>
+                            <p class="text-muted mb-0">@Model.User.Email</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-4 bg-light-subtle">
+                            <h6 class="fw-bold text-muted mb-3"><i class="fas fa-receipt me-2"></i>BOOKING DETAILS</h6>
+                            <p class="mb-2"><strong>Reference:</strong> <span class="fw-semibold">#@Model.BookingReference</span></p>
+                            <p class="mb-2"><strong>Tickets:</strong> <span class="fw-semibold">@Model.Quantity</span></p>
+                            <p class="mb-0"><strong>Total Paid:</strong> <span class="text-success h6 fw-bold">Rs:@Model.TotalAmount</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-5">
+                    <div class="border rounded-4 p-4 d-inline-block bg-white shadow-lg">
+                        @if (ViewBag.QRCodeImage != null)
+                        {
+                            <img src="@ViewBag.QRCodeImage" alt="Ticket QR Code" class="img-fluid rounded-3 shadow-sm" style="max-width:200px;" />
+                        }
+                        else
+                        {
+                            <div class="bg-gradient-light rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 160px; height: 160px;">
+                                <i class="fas fa-qrcode fa-3x text-muted mb-2"></i>
+                                <p class="small text-muted mb-0 fw-semibold">@Model.BookingReference</p>
+                            </div>
+                        }
+                    </div>
+                    <p class="text-muted mt-3 fw-medium">Present this QR code at the venue for entry</p>
+                </div>
+
+                <div class="alert alert-info rounded-3 border-0 shadow-sm">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-info-circle text-primary me-3 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h6 class="mb-3 fw-bold">Important Information</h6>
+                            <ul class="mb-0 small lh-sm">
+                                <li class="mb-1">Please arrive at least 30 minutes before the event starts</li>
+                                <li class="mb-1">Present this ticket (digital or printed) along with a valid photo ID</li>
+                                <li class="mb-1">Tickets are non-transferable and non-refundable</li>
+                                <li class="mb-1">Photography and recording may be restricted during the event</li>
+                                <li class="mb-0">Contact the organizer for any special requirements or accessibility needs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5 g-4">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-muted mb-3"><i class="fas fa-user-tie me-2"></i>Event Organizer</h6>
+                        <p class="h6 mb-1 fw-semibold">@Model.Event.Organizer.FullName</p>
+                        @if (!string.IsNullOrEmpty(Model.Event.Venue.ContactEmail))
+                        {
+                            <p class="small text-muted mb-0"><i class="fas fa-envelope me-1"></i>@Model.Event.Venue.ContactEmail</p>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i>Venue Contact</h6>
+                        @if (!string.IsNullOrEmpty(Model.Event.Venue.ContactPhone))
+                        {
+                            <p class="h6 mb-1 fw-semibold"><i class="fas fa-phone me-1"></i>@Model.Event.Venue.ContactPhone</p>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Event.Venue.ContactEmail))
+                        {
+                            <p class="small text-muted mb-0"><i class="fas fa-envelope me-1"></i>@Model.Event.Venue.ContactEmail</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-gradient-light text-center py-4 border-0">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-start">
+                        <small class="text-muted fw-medium">
+                            <i class="fas fa-clock me-1"></i>Booked on: @Model.BookingDate.ToString("MMM dd, yyyy hh:mm tt")
+                        </small>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <small class="text-muted fw-medium">
+                            <i class="fas fa-hashtag me-1"></i>Booking ID: #@Model.BookingId
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <button onclick="window.print()" class="btn btn-gradient-primary me-3 me-md-4 px-4 py-2 fw-semibold shadow-sm">
+                <i class="fas fa-print me-2"></i> Print Ticket
+            </button>
+            <button onclick="downloadTicket()" class="btn btn-gradient-success me-3 me-md-4 px-4 py-2 fw-semibold shadow-sm">
+                <i class="fas fa-download me-2"></i> Download PDF
+            </button>
+            <a asp-controller="UserAccount" asp-action="MyBooking" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to My Bookings
+            </a>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <style>
+        <text >
+        .ticket-card {
+            position: relative;
+            border-radius: 20px !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .ticket-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 15px #f8f9fa, 0 0 0 30px white;
+            z-index: 1;
+        }
+
+        .ticket-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -15px;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 15px #f8f9fa, 0 0 0 30px white;
+            z-index: 1;
+        }
+
+        .bg-gradient-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+
+        .wave-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,56.5c0,0,298.666,0,399.333,0C448.336,56.5,513.994,46,597,46c77.327,0,135,10.5,200.999,10.5c95.996,0,402.001,0,402.001,0' fill='%23ffffff' opacity='0.1'/%3E%3C/svg%3E") no-repeat bottom;
+            z-index: 0;
+        }
+
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-gradient-light {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .bg-light-subtle {
+            background-color: rgba(248, 249, 250, 0.5) !important;
+        }
+
+        .btn-gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+            .btn-gradient-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+                color: white;
+            }
+
+        .btn-gradient-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+            .btn-gradient-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+                color: white;
+            }
+
+        .shadow-xl {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .shadow-lg {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        @@media (max-width: 768px) {
+            .ticket-card::before,
+            .ticket-card::after {
+                display: none;
+            }
+
+            .card-header {
+                border-radius: 20px 20px 0 0 !important;
+            }
+
+            .card-footer {
+                border-radius: 0 0 20px 20px !important;
+            }
+        }
+
+        @@media print {
+            .btn,
+            nav,
+            footer,
+            .shadow-xl,
+            .shadow-lg {
+                display: none !important;
+            }
+
+            .ticket-card {
+                box-shadow: none !important;
+                border: 1px solid #dee2e6 !important;
+            }
+
+                .ticket-card::before,
+                .ticket-card::after {
+                    display: none !important;
+                }
+        }
+
+        /* Subtle animation for modern feel */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ticket-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        </text ></style>
+
+    <script>
+        function downloadTicket() {
+            // Enhanced: Use jsPDF or similar for real PDF generation in production
+            // For demo, trigger print with a note
+            if (confirm('PDF download feature: Would you like to print instead?')) {
+                window.print();
+            }
+        }
+
+        // Add smooth scroll or other modern interactions if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            // Optional: Add intersection observer for animations
+        });
+    </script>
+}

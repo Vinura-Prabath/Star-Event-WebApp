@@ -1,0 +1,424 @@
+﻿@model IEnumerable<EventTicketing.Models.Event>
+@{
+    ViewBag.Title = "Home";
+}
+
+<style>
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-20px) rotate(180deg);
+        }
+    }
+
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --card-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        --card-hover-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    /* Hero Section - Modern Gradient */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 80px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-section h1 {
+            font-weight: 800;
+            font-size: 3.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-section .btn {
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+            .hero-section .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            }
+
+    /* Section Title */
+    .section-title {
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+    /* Modern Event Cards */
+    .event-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+        box-shadow: var(--card-shadow);
+    }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+    .event-card-image {
+        position: relative;
+        overflow: hidden;
+        height: 400px;
+    }
+
+        .event-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+    .event-card:hover .event-card-image img {
+        transform: scale(1.1);
+    }
+
+    /* Gradient Overlay */
+    .event-card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(102,126,234,0.95) 0%, rgba(118,75,162,0.95) 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        color: white;
+    }
+
+    .event-card:hover .event-card-overlay {
+        opacity: 1;
+    }
+
+    .event-card-overlay .category-badge {
+        background: rgba(255,255,255,0.25);
+        backdrop-filter: blur(10px);
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .event-card-overlay .btn {
+        border-radius: 50px;
+        padding: 12px 35px;
+        font-weight: 600;
+        background: white;
+        color: #667eea;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .event-card-overlay .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+    /* Card Footer */
+    .event-card .card-footer {
+        background: white;
+        border: none;
+        padding: 20px;
+        min-height: 140px;
+    }
+
+    .event-card .card-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        color: #1a1a1a;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .event-meta {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+        .event-meta i {
+            color: #667eea;
+            margin-right: 6px;
+        }
+
+    /* Modern Progress Bar */
+    .event-progress-bar {
+        margin-top: 15px;
+    }
+
+        .event-progress-bar .progress {
+            height: 8px;
+            border-radius: 50px;
+            background: #f3f4f6;
+            overflow: hidden;
+        }
+
+        .event-progress-bar .progress-bar {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 50px;
+            transition: width 0.6s ease;
+        }
+
+    .tickets-info {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #667eea;
+        margin-top: 8px;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        text-align: center;
+        padding: 40px 20px;
+        border-radius: 20px;
+        background: white;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+    }
+
+    .feature-card h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #1a1a1a;
+    }
+
+    .feature-card p {
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+    /* About Section */
+    .about-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 60px 40px;
+        color: white;
+        box-shadow: var(--card-shadow);
+    }
+
+        .about-section h2 {
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+    /* Alert Styling */
+    .alert {
+        border-radius: 16px;
+        border: none;
+        padding: 20px;
+        font-weight: 500;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .event-card-image {
+            height: 300px;
+        }
+    }
+</style>
+
+<div class="hero-section mb-5">
+    <div class="container text-center position-relative">
+        <h1 class="display-4 mb-3">Discover Amazing Events</h1>
+        <p class="lead mb-4" style="font-size: 1.3rem; opacity: 0.95;">Book your tickets today and create unforgettable memories</p>
+        @Html.ActionLink("Explore Events", "Index", "Event", null, new { @class = "btn btn-light btn-lg" })
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <h2 class="section-title">
+            <i class="fas fa-fire"></i> Upcoming Events
+        </h2>
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var eventItem in Model)
+                {
+                    var soldTickets = eventItem.TotalTickets - eventItem.AvailableTickets;
+                    var progressPercentage = eventItem.TotalTickets > 0 ? (soldTickets * 100.0 / eventItem.TotalTickets) : 0;
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 event-card">
+                            <div class="event-card-image">
+                                @if (!string.IsNullOrEmpty(eventItem.ImageUrl))
+                                {
+                                    <img src="@eventItem.ImageUrl" alt="@eventItem.Title">
+                                }
+                                else
+                                {
+                                    <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                        <i class="fas fa-calendar-alt fa-4x text-muted"></i>
+                                    </div>
+                                }
+
+                                <div class="event-card-overlay">
+                                    <div class="category-badge">
+                                        @eventItem.Category
+                                    </div>
+                                    @Html.ActionLink("View Details", "Details", "Event", new { id = eventItem.EventId }, new { @class = "btn" })
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <h6 class="card-title">@eventItem.Title</h6>
+
+                                <div class="event-meta">
+                                    <i class="fas fa-calendar"></i> @eventItem.StartDate.ToString("MMM dd, yyyy")
+                                </div>
+
+                                <div class="event-meta">
+                                    <i class="fas fa-map-marker-alt"></i> @eventItem.Venue.Name
+                                </div>
+
+                                <div class="event-progress-bar">
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: @progressPercentage.ToString("0.00")%"></div>
+                                    </div>
+                                    <div class="tickets-info text-center">
+                                        @soldTickets / @eventItem.TotalTickets sold
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No upcoming events at the moment. Check back soon!
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="about-section">
+            <h2 class="text-center mb-4"><i class="fas fa-star"></i> About StarEvents</h2>
+            <p class="text-center mb-0">
+                StarEvents is your premier online ticketing platform, offering easy booking, secure payments, and instant mobile tickets.
+                We connect you with amazing events in your city and provide a seamless experience from discovery to attendance.
+                Join thousands of happy attendees and never miss out on the excitement!
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <h4>Easy Booking</h4>
+            <p>Book your tickets in just a few clicks with our user-friendly interface.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Secure Payments</h4>
+            <p>Your transactions are protected with bank-level security encryption.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h4>Mobile Tickets</h4>
+            <p>Get instant digital tickets delivered directly to your mobile device.</p>
+        </div>
+    </div>
+</div>

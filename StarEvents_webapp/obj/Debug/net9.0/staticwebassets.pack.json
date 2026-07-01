@@ -1,0 +1,325 @@
+{
+  "Files": [
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\obj\\Debug\\net9.0\\scopedcss\\projectbundle\\StarEvents_webapp.bundle.scp.css",
+      "PackagePath": "staticwebassets\\StarEvents_webapp.vnaavvkz5k.bundle.scp.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.min.js"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.min.map"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\0397f0ab-ac8b-4b28-bf30-7ba1f055d813.jpg",
+      "PackagePath": "staticwebassets\\uploads\\0397f0ab-ac8b-4b28-bf30-7ba1f055d813.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\1d7f57de-11d5-4e8d-a995-905ce2e30c12.jpg",
+      "PackagePath": "staticwebassets\\uploads\\1d7f57de-11d5-4e8d-a995-905ce2e30c12.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\3db83c7c-f4cf-4a2e-8210-ec5b3acf8ed6.jpg",
+      "PackagePath": "staticwebassets\\uploads\\3db83c7c-f4cf-4a2e-8210-ec5b3acf8ed6.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\452c1afd-4884-4e17-87b6-dd2afb05081d.jpg",
+      "PackagePath": "staticwebassets\\uploads\\452c1afd-4884-4e17-87b6-dd2afb05081d.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\470b2b7a-cf88-4348-9861-70220bcae488.jpg",
+      "PackagePath": "staticwebassets\\uploads\\470b2b7a-cf88-4348-9861-70220bcae488.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\5678d2df-3e05-40f1-bc60-65db6261e595.jpg",
+      "PackagePath": "staticwebassets\\uploads\\5678d2df-3e05-40f1-bc60-65db6261e595.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\8cad2151-b67a-4407-8dca-d7fef73f5db3.jpg",
+      "PackagePath": "staticwebassets\\uploads\\8cad2151-b67a-4407-8dca-d7fef73f5db3.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\b06da250-0c12-4c61-b8b7-d01ecc8aaa4b.png",
+      "PackagePath": "staticwebassets\\uploads\\b06da250-0c12-4c61-b8b7-d01ecc8aaa4b.png"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\f27e8dcc-c6e6-403b-b47a-6285967a5df1.jpg",
+      "PackagePath": "staticwebassets\\uploads\\f27e8dcc-c6e6-403b-b47a-6285967a5df1.jpg"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\ff13ffdb-5f99-4919-861c-1009dc2b1f99.png",
+      "PackagePath": "staticwebassets\\uploads\\ff13ffdb-5f99-4919-861c-1009dc2b1f99.png"
+    },
+    {
+      "Id": "H:\\WDD\\My Web project\\ASP.NET\\StarEvents_webapp\\wwwroot\\uploads\\ff630621-3111-472b-84d8-dc99dd7bf88c.jpg",
+      "PackagePath": "staticwebassets\\uploads\\ff630621-3111-472b-84d8-dc99dd7bf88c.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.StarEvents_webapp.props",
+      "PackagePath": "build\\StarEvents_webapp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.StarEvents_webapp.props",
+      "PackagePath": "buildMultiTargeting\\StarEvents_webapp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.StarEvents_webapp.props",
+      "PackagePath": "buildTransitive\\StarEvents_webapp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

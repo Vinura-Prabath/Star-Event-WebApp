@@ -1,0 +1,712 @@
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\appsettings.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.endpoints.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.runtime.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.exe
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.deps.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.runtimeconfig.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.pdb
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Azure.Core.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Azure.Identity.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Humanizer.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.ClientModel.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Formats.Asn1.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Memory.Data.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Runtime.Caching.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Security.Permissions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Text.Json.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\System.Windows.Extensions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.AssemblyReference.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfoInputs.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfo.cs
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cs
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\scopedcss\bundle\StarEvents_webapp.styles.css
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\scopedcss\projectbundle\StarEvents_webapp.bundle.scp.css
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\e8g2ulhk3o-61n19gt1b8.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\pw2m2esjy4-xtxxf3hu2r.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\sgyybc3n77-bqjiyaj88i.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\lfy2uyu7ry-c2jlpeoesf.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\o90i5734y7-erw9l3u2r3.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\5186is00ew-aexeepp0ev.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\mpq8gpj4co-d7shbmvgxk.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\lh0ioqttqy-ausgxo2sd3.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\72igpum5xl-k8d9w2qqmf.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\pvnby7pmar-cosvhxvwiu.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\14on3w9i80-ub07r2b239.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\9zi97xmkim-fvhpjtyr6v.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\1rgcqkahjd-b7pk76d08c.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\vnr9d4pp80-fsbi9cje9m.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\3lxz75rpjb-rzd6atqjts.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\duxiw33jfr-ee0r1s7dh0.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\xper8fzvrb-dxx9fxp4il.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\h75szyevcl-jd9uben2k1.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\rovj5cr5e4-khv3u5hwcm.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\5kwnbnzg0a-r4e9w2rdcm.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\0ttq03xeqi-lcd1t2u6c8.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\akhabrr9ot-c2oey78nd0.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\9xp8aos3pg-tdbxkamptv.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\kx1mcibxgn-j5mq2jizvt.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\7upohw1lbr-06098lyss8.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\np0o5yr6wj-nvvlpmu67g.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\id7zaxn8j1-s35ty4nyc5.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\fmb96m55jn-pj5nd1wqec.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\m3ccqotq9l-46ein0sx1k.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\1s813bm9fp-v0zj4ognzu.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\semkt91okr-37tfw0ft22.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\7fisyf0ara-hrwsygsryq.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\2enitmf6o8-pk9g2wxc8p.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\qtvdj9qm5z-ft3s53vfgj.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\i3l07nr1jt-6cfz1n2cew.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\a6d9is3cbf-6pdc2jztkx.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\ezz5wrx294-493y06b0oq.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\21xrtj1urx-iovd86k7lj.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\g27k922fym-vr1egmr9el.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\aeyolfbvj9-kbrnm935zg.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\59hvh0mafu-jj8uyg4cgr.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\0pasoprr4y-y7v9cxd14o.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\19anw1i2gy-notf2xhcfb.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\ji1bolh2t0-h1s4sie4z3.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\cxjlv0cffe-63fj8s7r0e.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\cpqjlnrunm-0j3bgjxly4.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\wrx2s4cet2-47otxtyo56.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\1qthaivs3v-4v8eqarkd7.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\tn53yys9i4-356vix0kms.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\d7kzcv5s0c-83jwlth58m.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\s2jfmb2k0x-mrlpezrjn3.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\th3gs3zk2d-lzl9nlhx6b.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\bc9oi6m7ir-ag7o75518u.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\ksvf00q9pw-x0q3zqp4vz.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\08o3b0n795-0i3buxo5is.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\k1sxj5ntxb-o1o13a6vjx.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\xpme7sqbjw-ttgo8qnofa.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\hujobotm14-2z0ns9nrw6.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\236dy8qgep-muycvpuwrr.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\qxkzen4c20-87fc7y1x7t.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\x9cog4p2kh-mlv21k5csn.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\8qpoxx84cq-vnaavvkz5k.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\3r7b2eo8l9-vnaavvkz5k.gz
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.build.StarEvents_webapp.props
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.buildMultiTargeting.StarEvents_webapp.props
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.buildTransitive.StarEvents_webapp.props
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.pack.json
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEven.E3B87CD1.Up2Date
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\refint\StarEvents_webapp.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.pdb
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.genruntimeconfig.cache
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\ref\StarEvents_webapp.dll
+C:\Users\ADMIN\Desktop\New folder (5)\StarEvents_webapp\obj\Debug\net9.0\compressed\unbgyuxtf2-5mmbdl2uqf.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\appsettings.Development.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\appsettings.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.runtime.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.endpoints.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.exe
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.deps.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.runtimeconfig.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.pdb
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Azure.Core.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Azure.Identity.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Humanizer.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\Mono.TextTemplating.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.ClientModel.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.CodeDom.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Convention.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Hosting.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Runtime.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Composition.TypedParts.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Drawing.Common.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Formats.Asn1.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Memory.Data.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Runtime.Caching.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Security.Permissions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Text.Json.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\System.Windows.Extensions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.AssemblyReference.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.GeneratedMSBuildEditorConfig.editorconfig
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfoInputs.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfo.cs
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.CoreCompileInputs.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.MvcApplicationPartsAssemblyInfo.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cs
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\scopedcss\bundle\StarEvents_webapp.styles.css
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\scopedcss\projectbundle\StarEvents_webapp.bundle.scp.css
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\unbgyuxtf2-5mmbdl2uqf.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\e8g2ulhk3o-61n19gt1b8.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\pw2m2esjy4-xtxxf3hu2r.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\sgyybc3n77-bqjiyaj88i.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\lfy2uyu7ry-c2jlpeoesf.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\o90i5734y7-erw9l3u2r3.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\5186is00ew-aexeepp0ev.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\mpq8gpj4co-d7shbmvgxk.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\lh0ioqttqy-ausgxo2sd3.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\72igpum5xl-k8d9w2qqmf.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\pvnby7pmar-cosvhxvwiu.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\14on3w9i80-ub07r2b239.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\9zi97xmkim-fvhpjtyr6v.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\1rgcqkahjd-b7pk76d08c.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\vnr9d4pp80-fsbi9cje9m.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\3lxz75rpjb-rzd6atqjts.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\duxiw33jfr-ee0r1s7dh0.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\xper8fzvrb-dxx9fxp4il.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\h75szyevcl-jd9uben2k1.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\rovj5cr5e4-khv3u5hwcm.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\5kwnbnzg0a-r4e9w2rdcm.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\0ttq03xeqi-lcd1t2u6c8.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\akhabrr9ot-c2oey78nd0.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\9xp8aos3pg-tdbxkamptv.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\kx1mcibxgn-j5mq2jizvt.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\7upohw1lbr-06098lyss8.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\np0o5yr6wj-nvvlpmu67g.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\id7zaxn8j1-s35ty4nyc5.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\fmb96m55jn-pj5nd1wqec.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\m3ccqotq9l-46ein0sx1k.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\1s813bm9fp-v0zj4ognzu.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\semkt91okr-37tfw0ft22.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\7fisyf0ara-hrwsygsryq.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\2enitmf6o8-pk9g2wxc8p.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\qtvdj9qm5z-ft3s53vfgj.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\i3l07nr1jt-6cfz1n2cew.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\a6d9is3cbf-6pdc2jztkx.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\ezz5wrx294-493y06b0oq.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\21xrtj1urx-iovd86k7lj.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\g27k922fym-vr1egmr9el.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\aeyolfbvj9-kbrnm935zg.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\59hvh0mafu-jj8uyg4cgr.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\0pasoprr4y-y7v9cxd14o.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\19anw1i2gy-notf2xhcfb.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\ji1bolh2t0-h1s4sie4z3.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\cxjlv0cffe-63fj8s7r0e.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\cpqjlnrunm-0j3bgjxly4.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\wrx2s4cet2-47otxtyo56.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\1qthaivs3v-4v8eqarkd7.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\tn53yys9i4-356vix0kms.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\d7kzcv5s0c-83jwlth58m.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\s2jfmb2k0x-mrlpezrjn3.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\th3gs3zk2d-lzl9nlhx6b.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\bc9oi6m7ir-ag7o75518u.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\ksvf00q9pw-x0q3zqp4vz.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\08o3b0n795-0i3buxo5is.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\k1sxj5ntxb-o1o13a6vjx.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\xpme7sqbjw-ttgo8qnofa.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\hujobotm14-2z0ns9nrw6.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\236dy8qgep-muycvpuwrr.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\qxkzen4c20-87fc7y1x7t.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\x9cog4p2kh-mlv21k5csn.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\8qpoxx84cq-vnaavvkz5k.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\compressed\3r7b2eo8l9-vnaavvkz5k.gz
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.development.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssets.props
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.StarEvents_webapp.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.build.StarEvents_webapp.props
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.buildMultiTargeting.StarEvents_webapp.props
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets\msbuild.buildTransitive.StarEvents_webapp.props
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.pack.json
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEven.E3B87CD1.Up2Date
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\refint\StarEvents_webapp.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.pdb
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.genruntimeconfig.cache
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\ref\StarEvents_webapp.dll
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+H:\WDD\My Web project\ASP.NET\StarEvents_webapp\bin\Debug\net9.0\QRCoder.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\appsettings.Development.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\appsettings.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.runtime.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.staticwebassets.endpoints.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.exe
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.deps.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.runtimeconfig.json
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\StarEvents_webapp.pdb
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Azure.Core.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Azure.Identity.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Humanizer.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\Mono.TextTemplating.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\QRCoder.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.ClientModel.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.CodeDom.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Convention.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Hosting.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Composition.Runtime.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Composition.TypedParts.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Drawing.Common.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Formats.Asn1.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Memory.Data.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Runtime.Caching.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Security.Permissions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Text.Json.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\System.Windows.Extensions.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\StarEvents_webapp\StarEvents_webapp\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.AssemblyReference.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.GeneratedMSBuildEditorConfig.editorconfig
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfoInputs.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.AssemblyInfo.cs
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.csproj.CoreCompileInputs.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.MvcApplicationPartsAssemblyInfo.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.RazorAssemblyInfo.cs
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\rjimswa.dswa.cache.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\scopedcss\bundle\StarEvents_webapp.styles.css
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\scopedcss\projectbundle\StarEvents_webapp.bundle.scp.css
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\unbgyuxtf2-5mmbdl2uqf.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\e8g2ulhk3o-61n19gt1b8.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\pw2m2esjy4-xtxxf3hu2r.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\sgyybc3n77-bqjiyaj88i.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\lfy2uyu7ry-c2jlpeoesf.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\o90i5734y7-erw9l3u2r3.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\5186is00ew-aexeepp0ev.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\mpq8gpj4co-d7shbmvgxk.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\lh0ioqttqy-ausgxo2sd3.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\72igpum5xl-k8d9w2qqmf.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\pvnby7pmar-cosvhxvwiu.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\14on3w9i80-ub07r2b239.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\9zi97xmkim-fvhpjtyr6v.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\1rgcqkahjd-b7pk76d08c.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\vnr9d4pp80-fsbi9cje9m.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\3lxz75rpjb-rzd6atqjts.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\duxiw33jfr-ee0r1s7dh0.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\xper8fzvrb-dxx9fxp4il.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\h75szyevcl-jd9uben2k1.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\rovj5cr5e4-khv3u5hwcm.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\5kwnbnzg0a-r4e9w2rdcm.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\0ttq03xeqi-lcd1t2u6c8.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\akhabrr9ot-c2oey78nd0.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\9xp8aos3pg-tdbxkamptv.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\kx1mcibxgn-j5mq2jizvt.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\7upohw1lbr-06098lyss8.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\np0o5yr6wj-nvvlpmu67g.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\id7zaxn8j1-s35ty4nyc5.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\fmb96m55jn-pj5nd1wqec.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\m3ccqotq9l-46ein0sx1k.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\1s813bm9fp-v0zj4ognzu.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\semkt91okr-37tfw0ft22.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\7fisyf0ara-hrwsygsryq.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\2enitmf6o8-pk9g2wxc8p.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\qtvdj9qm5z-ft3s53vfgj.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\i3l07nr1jt-6cfz1n2cew.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\a6d9is3cbf-6pdc2jztkx.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\ezz5wrx294-493y06b0oq.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\21xrtj1urx-iovd86k7lj.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\g27k922fym-vr1egmr9el.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\aeyolfbvj9-kbrnm935zg.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\59hvh0mafu-jj8uyg4cgr.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\0pasoprr4y-y7v9cxd14o.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\19anw1i2gy-notf2xhcfb.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\ji1bolh2t0-h1s4sie4z3.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\cxjlv0cffe-63fj8s7r0e.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\cpqjlnrunm-0j3bgjxly4.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\wrx2s4cet2-47otxtyo56.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\1qthaivs3v-4v8eqarkd7.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\tn53yys9i4-356vix0kms.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\d7kzcv5s0c-83jwlth58m.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\s2jfmb2k0x-mrlpezrjn3.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\th3gs3zk2d-lzl9nlhx6b.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\bc9oi6m7ir-ag7o75518u.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\ksvf00q9pw-x0q3zqp4vz.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\08o3b0n795-0i3buxo5is.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\k1sxj5ntxb-o1o13a6vjx.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\xpme7sqbjw-ttgo8qnofa.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\hujobotm14-2z0ns9nrw6.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\236dy8qgep-muycvpuwrr.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\qxkzen4c20-87fc7y1x7t.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\x9cog4p2kh-mlv21k5csn.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\8qpoxx84cq-vnaavvkz5k.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\compressed\3r7b2eo8l9-vnaavvkz5k.gz
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.json.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.development.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEven.E3B87CD1.Up2Date
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.dll
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\refint\StarEvents_webapp.dll
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.pdb
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\StarEvents_webapp.genruntimeconfig.cache
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\ref\StarEvents_webapp.dll
+D:\StarEvents_webapp\StarEvents_webapp\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

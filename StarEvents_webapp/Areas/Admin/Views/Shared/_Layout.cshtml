@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StarEvents Dashboard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/YourAppName.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --sidebar-bg: #4b3f7f;
+            --sidebar-link-color: #fff;
+            --sidebar-hover-bg: #6c5be8;
+        }
+
+        .full-layout-header {
+            display: none !important;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg) !important;
+            color: var(--sidebar-link-color);
+        }
+
+            .sidebar .sidebar-header {
+                height: 60px;
+                display: flex;
+                align-items: center;
+                padding-left: 15px;
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: var(--sidebar-link-color);
+                background-color: #3f3567;
+            }
+
+            .sidebar .nav-link {
+                font-weight: 500;
+                color: var(--sidebar-link-color);
+                padding: 10px 15px;
+                margin: 5px 10px;
+                border-radius: 5px;
+                transition: all 0.2s ease-in-out;
+                cursor: pointer;
+                text-decoration: none;
+            }
+
+                .sidebar .nav-link:hover,
+                .sidebar .nav-link.active {
+                    color: var(--sidebar-link-color) !important;
+                    background-color: var(--sidebar-hover-bg);
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                }
+
+                .sidebar .nav-link.back-home-btn {
+                    background-color: transparent;
+                    border: 1px solid white;
+                    margin-top: 30px;
+                    text-align: center;
+                    font-weight: bold;
+                }
+
+                .sidebar .nav-link.back-home-btn:hover {
+                    background-color: #007bff; /* Bootstrap primary blue */
+                    border-color: #007bff;
+                }
+
+
+        main {
+            margin-left: var(--sidebar-width);
+            padding-top: 20px;
+            padding-bottom: 20px;
+            width: calc(100% - var(--sidebar-width));
+        }
+    </style>
+</head>
+<body>
+    <header class="full-layout-header">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav id="sidebarMenu" class="col-12 col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="sidebar-header">
+                    StarEvents
+                </div>
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active" : "")"
+                               asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                <i class="fas fa-chart-line me-2"></i>Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "UserManagement" ? "active" : "")"
+                               asp-area="Admin" asp-controller="UserManagement" asp-action="Index">
+                                <i class="fas fa-users me-2"></i>View Users
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Category" ? "active" : "")"
+                               asp-area="Admin" asp-controller="Category" asp-action="Index">
+                                <i class="fas fa-tags me-2"></i>Manage Categories
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Venue" ? "active" : "")"
+                               asp-area="Admin" asp-controller="Venue" asp-action="Index">
+                                <i class="fas fa-building me-2"></i>Manage Venues
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Event" ? "active" : "")"
+                               asp-area="Admin" asp-controller="Event" asp-action="Index">
+                                <i class="fas fa-calendar-alt me-2"></i>Manage Events
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Report" ? "active" : "")"
+                               asp-area="Admin" asp-controller="Reports" asp-action="Index">
+                                <i class="fas fa-file-alt me-2"></i>View Reports
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link back-home-btn" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-sign-out-alt me-2"></i> Back to Home
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <h1 class="h2">@ViewData["Title"]</h1>
+                </div>
+
+                @RenderBody()
+            </main>
+
+        </div>
+    </div>
+
+    <footer class="full-layout-header border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - StarEvents
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Enhanced navigation handling
+        $(document).ready(function() {
+            // Add click handlers for sidebar navigation
+            $('.sidebar .nav-link:not(.logout-btn)').on('click', function(e) {
+                // Remove active class from all nav links
+                $('.sidebar .nav-link').removeClass('active');
+                // Add active class to clicked link
+                $(this).addClass('active');
+
+                // Optional: Add loading indicator
+                var $this = $(this);
+                var originalText = $this.html();
+                $this.html('<i class="fas fa-spinner fa-spin me-2"></i>Loading...');
+
+                // The asp- attributes will handle the actual navigation
+                // Reset the text after a short delay (in case navigation is slow)
+                setTimeout(function() {
+                    $this.html(originalText);
+                }, 1000);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,481 @@
+﻿@model IEnumerable<EventTicketing.Models.Category>
+@{
+    
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Main Container */
+    .admin-categories-container {
+        max-width: 1200px; /* Slightly narrower max-width for categories */
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header Section (Consistent Style) */
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+    .page-header-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-header {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-header:hover {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-header-primary {
+        background: white;
+        color: #667eea;
+        border: none;
+    }
+
+        .btn-header-primary:hover {
+            background: #f3f4f6;
+            color: #667eea;
+        }
+
+    /* Alert Styles */
+    .alert-modern {
+        border-radius: 16px;
+        border: none;
+        padding: 18px 24px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+    }
+
+        .alert-modern i {
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    /* Create Form Card (Quick Add) */
+    .create-form-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        margin-bottom: 30px;
+    }
+
+        .create-form-card h4 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .create-form-card .form-control {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+            .create-form-card .form-control::placeholder {
+                color: #6b7280;
+            }
+
+    .btn-quick-add {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        color: #5b86e5;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-quick-add:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            color: #5b86e5;
+        }
+
+    /* Categories Table Card */
+    .categories-table-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+        .table-header h4 {
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .table-header i {
+            color: #667eea;
+            margin-right: 12px;
+        }
+
+    .badge-count {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    /* Table Styles */
+    .table-modern {
+        width: 100%;
+        margin: 0;
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+
+            .table-modern thead th {
+                padding: 16px;
+                font-weight: 700;
+                color: #374151;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                border: none;
+            }
+
+        .table-modern tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f3f4f6;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .table-modern tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .table-modern tbody tr:hover {
+                background: #f9fafb;
+            }
+
+    /* Inline Edit Group */
+    .input-group-modern .category-name-input {
+        border: 2px solid #e5e7eb;
+        border-radius: 12px 0 0 12px;
+        transition: all 0.3s ease;
+    }
+
+        .input-group-modern .category-name-input[readonly] {
+            background-color: transparent;
+            border-color: transparent;
+            cursor: default;
+            padding-left: 0;
+        }
+
+        .input-group-modern .category-name-input:not([readonly]):focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+    .input-group-modern .btn {
+        padding: 10px 15px;
+        border-radius: 0 12px 12px 0;
+        border: 1px solid #e5e7eb;
+        margin-left: -1px; /* Overlap border */
+    }
+
+    .input-group-modern .edit-btn {
+        background-color: #f9fafb;
+        color: #6b7280;
+    }
+
+    .input-group-modern .save-btn {
+        background: #10b981; /* Green */
+        color: white;
+        border-color: #10b981;
+    }
+
+    .input-group-modern .cancel-btn {
+        background: #9ca3af; /* Gray */
+        color: white;
+        border-color: #9ca3af;
+    }
+
+    /* Action Buttons */
+    .btn-action-delete {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        border: none;
+    }
+
+        .btn-action-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+            color: white;
+        }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+        .empty-state-icon i {
+            font-size: 3rem;
+            color: #9ca3af;
+        }
+
+    .empty-state h5 {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+    }
+</style>
+
+<div class="admin-categories-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-tags me-2"></i>Category Management</h1>
+        </div>
+        <div class="page-header-actions">
+            <button type="button" class="btn btn-header">
+                <i class="fas fa-download me-1"></i> Export
+            </button>
+            <button type="button" class="btn btn-header-primary" onclick="$('#categoryName').focus()">
+                <i class="fas fa-plus me-1"></i> Quick Add
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert-modern alert-success-modern">
+            <i class="fas fa-check-circle"></i>
+            <span>@TempData["Message"]</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    else if (TempData["Error"] != null)
+    {
+        <div class="alert-modern alert-danger-modern">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>@TempData["Error"]</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- CREATE CATEGORY FORM -->
+    <div class="create-form-card">
+        <h4 class="mb-3">
+            <i class="fas fa-plus-circle me-2"></i>Add New Category
+        </h4>
+        <form asp-area="Admin" asp-controller="Category" asp-action="Create" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div class="col-md-8">
+                <input type="text" id="categoryName" name="name" class="form-control" placeholder="Enter category name (e.g., Music, Sports, Tech)" required />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn-quick-add w-100">
+                    <i class="fas fa-plus me-1"></i> Add Category
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- CATEGORIES TABLE -->
+    <div class="categories-table-card">
+        <div class="table-header">
+            <h4>
+                <i class="fas fa-list"></i>All Categories
+            </h4>
+            <span class="badge-count">@(Model?.Count() ?? 0) Categories</span>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table-modern">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 80px;">ID</th>
+                            <th scope="col">Category Name</th>
+                            <th scope="col" class="text-center" style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td><strong>@category.Id</strong></td>
+                                <td>
+                                    <!-- Inline Edit Form (Functionality preserved) -->
+                                    <form asp-area="Admin" asp-controller="Category" asp-action="Edit" method="post" class="edit-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@category.Id" />
+                                        <div class="input-group input-group-modern">
+                                            <input type="text" name="name" value="@category.Name" class="form-control category-name-input" required readonly />
+
+                                            <button type="button" class="btn edit-btn" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button type="submit" class="btn save-btn d-none" title="Save">
+                                                <i class="fas fa-save"></i>
+                                            </button>
+                                            <button type="button" class="btn cancel-btn d-none" title="Cancel">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </td>
+                                <td class="text-center">
+                                    <form asp-area="Admin" asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn-action-delete"
+                                                onclick="return confirm('Are you sure you want to delete the category &quot;@category.Name&quot;?');"
+                                                title="Delete Category">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h5>No Categories Found</h5>
+                <p>Start by creating your first category using the Quick Add form above.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Enhanced edit functionality
+            $('.edit-btn').on('click', function() {
+                var $row = $(this).closest('tr');
+                var $input = $row.find('.category-name-input');
+                var $editBtn = $row.find('.edit-btn');
+                var $saveBtn = $row.find('.save-btn');
+                var $cancelBtn = $row.find('.cancel-btn');
+
+                // Store original value
+                $input.data('original-value', $input.val());
+
+                // Enable editing and adjust appearance
+                $input.prop('readonly', false).focus().select();
+                $editBtn.addClass('d-none');
+                $saveBtn.removeClass('d-none');
+                $cancelBtn.removeClass('d-none');
+            });
+
+            $('.cancel-btn').on('click', function() {
+                var $row = $(this).closest('tr');
+                var $input = $row.find('.category-name-input');
+                var $editBtn = $row.find('.edit-btn');
+                var $saveBtn = $row.find('.save-btn');
+                var $cancelBtn = $row.find('.cancel-btn');
+
+                // Restore original value
+                $input.val($input.data('original-value'));
+
+                // Disable editing and restore appearance
+                $input.prop('readonly', true);
+                $editBtn.removeClass('d-none');
+                $saveBtn.addClass('d-none');
+                $cancelBtn.addClass('d-none');
+            });
+
+            // Auto-dismiss alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert-modern').fadeOut();
+            }, 5000);
+        });
+    </script>
+}

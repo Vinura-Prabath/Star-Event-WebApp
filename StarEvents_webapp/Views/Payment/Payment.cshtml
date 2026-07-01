@@ -1,0 +1,512 @@
+﻿@model EventTicketing.Controllers.PaymentViewModel
+
+@{
+    ViewBag.Title = "Secure Payment";
+}
+
+<style>
+    .payment-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Page Header */
+    .payment-header {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 24px;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .payment-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+    }
+
+    .payment-header h1 {
+        font-weight: 800;
+        font-size: 2rem;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .payment-header i {
+        margin-right: 12px;
+    }
+
+    /* Back Button */
+    .back-button {
+        background: #10b981;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+
+    .back-button:hover {
+        background: #065f46;
+        color: white;
+        transform: translateX(-5px);
+    }
+
+    /* Alert Messages */
+    .alert-modern {
+        border-radius: 16px;
+        border: none;
+        padding: 18px 24px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+    }
+
+    .alert-modern i {
+        font-size: 1.3rem;
+        margin-right: 12px;
+    }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    /* Payment Card */
+    .payment-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .payment-card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+    .payment-card-header h5 {
+        font-weight: 800;
+        color: #1a1a1a;
+        margin: 0;
+        font-size: 1.4rem;
+    }
+
+    .payment-card-header i {
+        color: #10b981;
+        margin-right: 12px;
+        font-size: 1.3rem;
+    }
+
+    /* Order Summary */
+    .order-info {
+        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 30px;
+        border: 2px solid #e5e7eb;
+    }
+
+    .order-info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .order-info-item:last-child {
+        margin-bottom: 0;
+        padding-top: 16px;
+        border-top: 2px solid #e5e7eb;
+    }
+
+    .order-info-label {
+        font-weight: 700;
+        color: #374151;
+        font-size: 1rem;
+    }
+
+    .order-info-value {
+        font-weight: 700;
+        color: #1a1a1a;
+        font-size: 1rem;
+    }
+
+    .order-info-total {
+        font-size: 1.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Form Elements */
+    .form-label {
+        font-weight: 700;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .form-select,
+    .form-control {
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .form-select:focus,
+    .form-control:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        outline: none;
+    }
+
+    /* Buttons */
+    .btn-pay-later {
+        background: white;
+        border: 2px solid #d1d5db;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        color: #6b7280;
+        transition: all 0.3s ease;
+    }
+
+    .btn-pay-later:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+        color: #374151;
+        transform: translateY(-2px);
+    }
+
+    .btn-pay-now {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 16px;
+        font-weight: 700;
+        color: white;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-pay-now:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .btn-submit-payment {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit-payment:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    /* Divider */
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 24px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .divider span {
+        padding: 0 16px;
+        color: #6b7280;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+        border-radius: 24px;
+        border: none;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+        padding: 24px 32px;
+    }
+
+    .modal-title {
+        font-weight: 800;
+        font-size: 1.3rem;
+    }
+
+    .modal-body {
+        padding: 32px;
+    }
+
+    .btn-close {
+        filter: brightness(0) invert(1);
+    }
+
+    .card-input-icon {
+        position: relative;
+    }
+
+    .card-input-icon input {
+        padding-right: 45px;
+    }
+
+    .card-icon {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 1.5rem;
+    }
+
+    /* Security Badge */
+    .security-badge {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border: 2px solid #93c5fd;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .security-badge i {
+        color: #1e40af;
+        font-size: 1.5rem;
+    }
+
+    .security-badge-content {
+        flex: 1;
+    }
+
+    .security-badge strong {
+        color: #1e40af;
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 700;
+    }
+
+    .security-badge span {
+        color: #1e3a8a;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .payment-header {
+            padding: 20px;
+        }
+
+        .payment-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .payment-card {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="payment-container">
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Back to Booking
+    </a>
+
+    <!-- Page Header -->
+    <div class="payment-header">
+        <h1><i class="fas fa-lock"></i>Secure Payment</h1>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert-modern alert-success-modern">
+            <i class="fas fa-check-circle"></i>
+            <span>@ViewBag.SuccessMessage</span>
+        </div>
+    }
+    else if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert-modern alert-danger-modern">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>@ViewBag.ErrorMessage</span>
+        </div>
+    }
+
+    <!-- Payment Card -->
+    <div class="payment-card">
+        <div class="payment-card-header">
+            <h5><i class="fas fa-credit-card"></i>Complete Your Payment</h5>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-info">
+            <div class="order-info-item">
+                <span class="order-info-label">Event:</span>
+                <span class="order-info-value">@Model.EventName</span>
+            </div>
+            <div class="order-info-item">
+                <span class="order-info-label">Quantity:</span>
+                <span class="order-info-value">@Model.Quantity tickets</span>
+            </div>
+            <div class="order-info-item">
+                <span class="order-info-label">Total Amount:</span>
+                <span class="order-info-total">RS:@Model.TotalAmount</span>
+            </div>
+        </div>
+
+        <!-- PAY LATER FORM -->
+        @using (Html.BeginForm("PayLater", "Payment", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.EventId)
+            @Html.HiddenFor(m => m.Quantity)
+            @Html.HiddenFor(m => m.TotalAmount)
+
+            <div class="mb-4">
+                <label class="form-label">Payment Method</label>
+                <select name="PaymentMethod" class="form-select" required>
+                    <option value="">Select payment method</option>
+                    <option value="CreditCard">Credit Card</option>
+                    <option value="DebitCard">Debit Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="BankTransfer">Bank Transfer</option>
+                </select>
+                @Html.ValidationMessageFor(m => m.PaymentMethod, "", new { @class = "invalid-feedback d-block" })
+            </div>
+
+            <button type="submit" class="btn-pay-later w-100">
+                <i class="fas fa-clock me-2"></i>Pay Later
+            </button>
+        }
+
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <!-- PAY NOW BUTTON -->
+        <button type="button" class="btn-pay-now w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">
+            <i class="fas fa-lock me-2"></i>Pay Now Securely
+        </button>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <div class="security-badge-content">
+                <strong>256-bit SSL Encryption</strong>
+                <span>Your payment information is completely secure and encrypted.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAY NOW MODAL -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentModalLabel">
+                    <i class="fas fa-credit-card me-2"></i>Payment Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("PaymentConfirmed", "Payment", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.EventId)
+                    @Html.HiddenFor(m => m.Quantity)
+                    @Html.HiddenFor(m => m.TotalAmount)
+                    <input type="hidden" name="PaymentMethod" value="CreditCard" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Card Number</label>
+                        <div class="card-input-icon">
+                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required />
+                            <i class="fas fa-credit-card card-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-control" placeholder="123" maxlength="4" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required />
+                    </div>
+
+                    <button type="submit" class="btn-submit-payment w-100">
+                        <i class="fas fa-lock me-2"></i>Pay Rs:@Model.TotalAmount
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

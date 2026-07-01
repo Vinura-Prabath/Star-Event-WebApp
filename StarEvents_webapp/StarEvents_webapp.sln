@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StarEvents_webapp", "StarEvents_webapp.csproj", "{621BAAFC-39DB-4CAF-A4B2-7512B080C908}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{621BAAFC-39DB-4CAF-A4B2-7512B080C908}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{621BAAFC-39DB-4CAF-A4B2-7512B080C908}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{621BAAFC-39DB-4CAF-A4B2-7512B080C908}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{621BAAFC-39DB-4CAF-A4B2-7512B080C908}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4F7ADEA3-B5B2-46EF-8160-96953D969655}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,194 @@
+﻿@* File: Areas/Organizer/Views/Shared/_Layout.cshtml *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Organizer Dashboard | StarEvents</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StarEvents.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --sidebar-bg: linear-gradient(180deg, #5a4fcf, #3b3375);
+            --sidebar-link-color: #fff;
+            --sidebar-hover-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        .full-layout-header {
+            display: none !important;
+        }
+
+        body {
+            background-color: #f8f9fc;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 0;
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: var(--sidebar-link-color);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+            .sidebar .sidebar-header {
+                height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                padding-left: 15px;
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: #fff;
+                background-color: rgba(0, 0, 0, 0.2);
+            }
+
+            .sidebar .nav-link {
+                font-weight: 500;
+                color: var(--sidebar-link-color);
+                padding: 10px 15px;
+                margin: 5px 10px;
+                border-radius: 6px;
+                transition: all 0.2s ease-in-out;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+            }
+
+                .sidebar .nav-link i {
+                    margin-right: 10px;
+                }
+
+                .sidebar .nav-link:hover,
+                .sidebar .nav-link.active {
+                    color: #fff !important;
+                    background-color: var(--sidebar-hover-bg);
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+                }
+
+                .sidebar .nav-link.back-home-btn {
+                    background-color: transparent;
+                    border: 1px solid white;
+                    margin-top: 30px;
+                    text-align: center;
+                    font-weight: bold;
+                }
+
+                    .sidebar .nav-link.back-home-btn:hover {
+                        background-color: #007bff; /* Bootstrap primary blue */
+                        border-color: #007bff;
+                    }
+
+        main {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header class="full-layout-header">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm mb-3"></nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-12 col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="sidebar-header">
+                    <i class="fa-solid fa-star me-2"></i> StarEvents
+                </div>
+
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active" : "")"
+                               asp-area="Organizer" asp-controller="Dashboard" asp-action="Index">
+                                <i class="fas fa-chart-line"></i> Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Event" ? "active" : "")"
+                               asp-area="Organizer" asp-controller="Event" asp-action="Index">
+                                <i class="fas fa-calendar-alt me-2"></i>Manage Events
+                            </a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Booking" ? "active" : "")"
+                               asp-area="Organizer" asp-controller="Booking" asp-action="Index">
+                                <i class="fas fa-ticket-alt"></i> Booking Management
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "PaymentManagement" ? "active" : "")"
+                               asp-area="Organizer" asp-controller="Payment" asp-action="Index">
+                                <i class="fas fa-credit-card"></i> Payment Management
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link back-home-btn" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-sign-out-alt me-2"></i> Back to Home
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-3">
+                    <h1 class="dashboard-header">@ViewData["Title"]</h1>
+                </div>
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-top footer text-muted text-center py-3">
+        &copy; @DateTime.Now.Year - StarEvents Organizer Panel
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.sidebar .nav-link:not(.logout-btn)').on('click', function (e) {
+                $('.sidebar .nav-link').removeClass('active');
+                $(this).addClass('active');
+
+                var $this = $(this);
+                var originalText = $this.html();
+                $this.html('<i class="fas fa-spinner fa-spin me-2"></i>Loading...');
+                setTimeout(function () {
+                    $this.html(originalText);
+                }, 800);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,325 @@
+﻿@model EventTicketing.Models.Event
+
+@{
+    
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    var categories = ViewBag.Categories as List<EventTicketing.Models.Category> ?? new List<EventTicketing.Models.Category>();
+    var venues = ViewBag.Venues as List<EventTicketing.Models.Venue> ?? new List<EventTicketing.Models.Venue>();
+    var organizers = ViewBag.Organizers as List<EventTicketing.Models.User> ?? new List<EventTicketing.Models.User>();
+}
+
+<style>
+    /* Main Container - INCREASED WIDTH */
+    .admin-event-container {
+        max-width: 1200px; /* Increased from 900px */
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Page Header (Consistent Style) */
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .page-header i {
+            font-size: 1.8rem;
+        }
+
+    /* Alert Styles */
+    .alert-modern {
+        border-radius: 16px;
+        border: none;
+        padding: 18px 24px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+    }
+
+        .alert-modern i {
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    /* Edit Form Card */
+    .edit-form-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+        .edit-form-card h4 {
+            font-weight: 700;
+            color: #1a1a1a;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+            .edit-form-card h4 i {
+                color: #667eea;
+            }
+
+    /* Form Controls */
+    .form-control-modern, .form-select-modern {
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px 18px;
+        font-weight: 500;
+        color: #1a1a1a;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        width: 100%;
+        line-height: normal; /* Fix for select/input height consistency */
+    }
+
+        .form-control-modern:focus, .form-select-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+    /* Custom styles for the textarea */
+    .edit-form-card textarea.form-control-modern {
+        min-height: 120px;
+    }
+
+    /* Image Preview */
+    .current-image-preview {
+        border: 4px solid #f3f4f6;
+        border-radius: 16px;
+        overflow: hidden;
+        display: inline-block;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+        .current-image-preview img {
+            display: block;
+        }
+
+    /* Buttons */
+    .btn-update {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 30px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+        .btn-update:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+    .btn-back {
+        background-color: #f3ff6;
+        color: #4b5563;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px 30px;
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+</style>
+
+<div class="admin-event-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-calendar-alt me-3"></i>Editing: @Model.Title</h1>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert-modern alert-success-modern">
+            <i class="fas fa-check-circle"></i>
+            <span>@TempData["Message"]</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    else if (TempData["Error"] != null)
+    {
+        <div class="alert-modern alert-danger-modern">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>@TempData["Error"]</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- EDIT EVENT FORM -->
+    <div class="edit-form-card">
+        <h4><i class="fas fa-edit me-2"></i>Event Details</h4>
+        <form asp-area="Admin" asp-controller="Event" asp-action="Edit" method="post" enctype="multipart/form-data" class="row g-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="EventId" value="@Model.EventId" />
+
+            <!-- Title -->
+            <div class="col-md-6">
+                <label for="Title" class="form-label">Event Title</label>
+                <input type="text" id="Title" name="Title" class="form-control-modern" placeholder="Event Title" value="@Model.Title" required />
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="col-md-6">
+                <label for="CategoryId" class="form-label">Category</label>
+                <select id="CategoryId" name="CategoryId" class="form-select-modern" required>
+                    <option value="">Select Category</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.Id" selected="@(cat.Id == Model.CategoryId)">@cat.Name</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Venue Dropdown -->
+            <div class="col-md-6">
+                <label for="VenueId" class="form-label">Venue</label>
+                <select id="VenueId" name="VenueId" class="form-select-modern" required>
+                    <option value="">Select Venue</option>
+                    @foreach (var v in venues)
+                    {
+                        <option value="@v.VenueId" selected="@(v.VenueId == Model.VenueId)">@v.Name (@v.City)</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Organizer Dropdown -->
+            <div class="col-md-6">
+                <label for="OrganizerId" class="form-label">Organizer</label>
+                <select id="OrganizerId" name="OrganizerId" class="form-select-modern" required>
+                    <option value="">Select Organizer</option>
+                    @foreach (var org in organizers)
+                    {
+                        <option value="@org.Id" selected="@(org.Id == Model.OrganizerId)">@org.FullName</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Ticket Details (moved to full width row for clarity) -->
+            <div class="col-md-12">
+                <label for="TicketDetails" class="form-label">Ticket Details/Types</label>
+                <input type="text" id="TicketDetails" name="TicketDetails" class="form-control-modern" placeholder="E.g., VIP, General Admission, Balcony"
+                       value="@Model.TicketDetails" required />
+            </div>
+
+            <!-- Ticket Price -->
+            <div class="col-md-6">
+                <label for="TicketPrice" class="form-label">Ticket Price</label>
+                <input type="number" step="0.01" id="TicketPrice" name="TicketPrice" class="form-control-modern" placeholder="Price (e.g., 50.00)" value="@Model.TicketPrice" required />
+            </div>
+
+            <!-- Total Tickets -->
+            <div class="col-md-6">
+                <label for="TotalTickets" class="form-label">Total Tickets Available</label>
+                <input type="number" id="TotalTickets" name="TotalTickets" class="form-control-modern" placeholder="Total available tickets" value="@Model.TotalTickets" required />
+            </div>
+
+            <!-- Start Date -->
+            <div class="col-md-6">
+                <label for="StartDate" class="form-label">Start Date</label>
+                <input type="date" id="StartDate" name="StartDate" class="form-control-modern" value="@Model.StartDate.ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <!-- End Date -->
+            <div class="col-md-6">
+                <label for="EndDate" class="form-label">End Date</label>
+                <input type="date" id="EndDate" name="EndDate" class="form-control-modern" value="@Model.EndDate.ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <!-- Status Dropdown (FIXED) -->
+            <div class="col-md-6">
+                <label for="Status" class="form-label">Event Status</label>
+                <select id="Status" name="Status" class="form-select-modern" required>
+                    <option value="Active" selected="@(Model.Status.ToString() == "Active")">Active</option>
+                    <option value="Inactive" selected="@(Model.Status.ToString() == "Inactive")">Inactive</option>
+                    <option value="Cancelled" selected="@(Model.Status.ToString() == "Cancelled")">Cancelled</option>
+                    <option value="Completed" selected="@(Model.Status.ToString() == "Completed")">Completed</option>
+                </select>
+            </div>
+
+            <!-- Empty column for alignment -->
+            <div class="col-md-6"></div>
+
+            <!-- Description -->
+            <div class="col-md-12">
+                <label for="Description" class="form-label">Event Description</label>
+                <textarea id="Description" name="Description" class="form-control-modern" placeholder="Enter a detailed description of the event, including schedule and key features." rows="4" required>@Model.Description</textarea>
+            </div>
+
+            <!-- Image Management -->
+            <div class="col-md-12">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Current Image</label><br />
+                        <div class="current-image-preview">
+                            <img src="@Model.ImageUrl" alt="Event Image" width="200" />
+                        </div>
+                    </div>
+                }
+                <label for="ImageUrl" class="form-label">@(string.IsNullOrEmpty(Model.ImageUrl) ? "Upload Event Poster" : "Replace Image (optional)")</label>
+                <input type="file" id="ImageUrl" name="ImageUrl" class="form-control-modern" accept="image/*" />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-md-6">
+                <button type="submit" class="btn-update w-100">
+                    <i class="fas fa-save me-1"></i> Save Changes
+                </button>
+            </div>
+
+            <!-- Back Button -->
+            <div class="col-md-6">
+                <a href="@Url.Action("Index", "Venue", new { area = "Admin" })" class="btn-cancel-edit w-100 text-center text-decoration-none">
+                    <i class="fas fa-times me-2"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert-modern').fadeOut();
+        }, 5000);
+    </script>
+}

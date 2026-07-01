@@ -1,0 +1,916 @@
+﻿@using Microsoft.AspNetCore.Http.Extensions
+@model EventTicketing.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+    var currentUrl = Context.Request.GetDisplayUrl();
+    var soldTickets = Model.TotalTickets - Model.AvailableTickets;
+    var progressPercentage = Model.TotalTickets > 0 ? (soldTickets * 100.0 / Model.TotalTickets) : 0;
+}
+
+<style>
+    .event-details-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Event Hero Section */
+    .event-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 30px 40px;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .event-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+    .event-hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .event-category-badge {
+        display: none;
+    }
+
+    .event-title {
+        color: white;
+        font-weight: 900;
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .event-meta-hero {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .event-meta-item {
+        display: flex;
+        align-items: center;
+        color: rgba(255,255,255,0.95);
+        font-weight: 600;
+    }
+
+        .event-meta-item i {
+            font-size: 1.1rem;
+            margin-right: 10px;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .event-meta-item:nth-child(1) i {
+            background: rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+
+        .event-meta-item:nth-child(2) i {
+            background: rgba(251, 146, 60, 0.3);
+            color: #fb923c;
+        }
+
+        .event-meta-item:nth-child(3) i {
+            background: rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .event-meta-item:nth-child(4) i {
+            background: rgba(168, 85, 247, 0.3);
+            color: #c084fc;
+        }
+
+    /* Main Content Grid */
+    .event-content-grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    /* Share Card - Positioned at top of sidebar */
+    .share-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    /* Event Image */
+    .event-image-container {
+        background: white;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .event-image-poster {
+        width: 100%;
+        max-width: 600px;
+        height: 700px;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+        .event-image-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .event-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .event-placeholder i {
+            font-size: 5rem;
+            color: #9ca3af;
+        }
+
+    /* Progress Bar */
+    .event-progress-section {
+        background: white;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .progress-modern {
+        height: 12px;
+        border-radius: 50px;
+        background: #f3f4f6;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+
+    .progress-bar-modern {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 50px;
+        transition: width 0.6s ease;
+    }
+
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+        .progress-info span {
+            color: #667eea;
+        }
+
+    /* Info Cards */
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .info-card-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+        .info-card-title i {
+            color: #667eea;
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 16px;
+        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        border-radius: 14px;
+        border: 2px solid #e5e7eb;
+    }
+
+    .info-item-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 14px;
+        flex-shrink: 0;
+    }
+
+    .info-item:nth-child(1) .info-item-icon {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .info-item:nth-child(2) .info-item-icon {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .info-item:nth-child(3) .info-item-icon {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .info-item:nth-child(4) .info-item-icon {
+        background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    }
+
+    .info-item:nth-child(5) .info-item-icon {
+        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    }
+
+    .info-item:nth-child(6) .info-item-icon {
+        background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    }
+
+    .info-item:nth-child(7) .info-item-icon {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    }
+
+    .info-item:nth-child(8) .info-item-icon {
+        background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    }
+
+    .info-item-content strong {
+        display: block;
+        color: #6b7280;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .info-item-content span {
+        color: #1a1a1a;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .badge-modern {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-primary-modern {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .badge-success-modern {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .badge-danger-modern {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    /* Description */
+    .description-content {
+        color: #374151;
+        line-height: 1.8;
+        font-size: 1.05rem;
+    }
+
+    /* Venue Info */
+    .venue-card {
+        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        border-radius: 16px;
+        padding: 24px;
+        border: 2px solid #e5e7eb;
+    }
+
+        .venue-card h5 {
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+
+    .venue-detail {
+        display: flex;
+        align-items: start;
+        margin-bottom: 12px;
+        color: #374151;
+    }
+
+        .venue-detail strong {
+            min-width: 100px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+    /* Booking Card */
+    .booking-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        position: sticky;
+        top: 20px;
+        overflow: hidden;
+    }
+
+    .booking-card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 24px;
+        text-align: center;
+    }
+
+        .booking-card-header h5 {
+            color: white;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .booking-card-header i {
+            margin-right: 10px;
+        }
+
+    .booking-card-body {
+        padding: 30px;
+    }
+
+    .price-display {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .price-amount {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+
+    .price-label {
+        color: #6b7280;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .availability-info {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+
+        .availability-info strong {
+            color: #374151;
+            font-weight: 700;
+        }
+
+    .availability-badge {
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .btn-book-now {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 14px;
+        padding: 16px;
+        font-weight: 800;
+        color: white;
+        font-size: 1.1rem;
+        width: 100%;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-book-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+    .login-alert {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        border: 2px solid #93c5fd;
+    }
+
+        .login-alert p {
+            color: #1e40af;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+    .btn-login {
+        background: white;
+        border: 2px solid #667eea;
+        border-radius: 12px;
+        padding: 10px 30px;
+        font-weight: 700;
+        color: #667eea;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-login:hover {
+            background: #667eea;
+            color: white;
+        }
+
+    .unavailable-alert {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        border: 2px solid #fca5a5;
+    }
+
+        .unavailable-alert strong {
+            color: #991b1b;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .unavailable-alert span {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+    .booking-stats {
+        border-top: 2px solid #f3f4f6;
+        padding-top: 20px;
+        margin-top: 20px;
+    }
+
+    .booking-stat {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #6b7280;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+        .booking-stat span:last-child {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+    /* Share Card */
+    .share-card h6 {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 14px;
+        font-size: 1rem;
+    }
+
+    .share-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .btn-share {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+        background: white;
+    }
+
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+    .btn-facebook {
+        border-color: #1877f2;
+        color: #1877f2;
+    }
+
+        .btn-facebook:hover {
+            background: #1877f2;
+            color: white;
+        }
+
+    .btn-twitter {
+        border-color: #1da1f2;
+        color: #1da1f2;
+    }
+
+        .btn-twitter:hover {
+            background: #1da1f2;
+            color: white;
+        }
+
+    .btn-linkedin {
+        border-color: #0a66c2;
+        color: #0a66c2;
+    }
+
+        .btn-linkedin:hover {
+            background: #0a66c2;
+            color: white;
+        }
+
+    .btn-copy {
+        border-color: #10b981;
+        color: #10b981;
+    }
+
+        .btn-copy:hover {
+            background: #10b981;
+            color: white;
+        }
+
+    /* Responsive */
+    @@media (max-width: 1200px) {
+        .event-content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-card {
+            position: static;
+            margin-top: 40px;
+        }
+
+        .share-card {
+            position: static;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .event-title {
+            font-size: 2rem;
+        }
+
+        .event-image-poster {
+            height: 500px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .event-meta-hero {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+
+<div class="event-details-container">
+    <!-- Event Hero -->
+    <div class="event-hero">
+        <div class="event-hero-content">
+            <span class="event-category-badge">
+                <i class="fas fa-tag"></i> @Model.Category
+            </span>
+            <h1 class="event-title">@Model.Title</h1>
+            <div class="event-meta-hero">
+                <div class="event-meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>@Model.StartDate.ToString("MMM dd, yyyy")</span>
+                </div>
+                <div class="event-meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>@Model.StartDate.ToString("hh:mm tt")</span>
+                </div>
+                <div class="event-meta-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>@Model.Venue.Name</span>
+                </div>
+                <div class="event-meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>@Model.Organizer.FullName</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-content-grid">
+        <!-- Main Content -->
+        <div>
+            <!-- Event Image -->
+            <div class="event-image-container">
+                <div class="event-image-poster">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Title">
+                    }
+                    else
+                    {
+                        <div class="event-placeholder">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="event-progress-section">
+                <div class="progress-modern">
+                    <div class="progress-bar-modern" style="width: @progressPercentage.ToString("0.00")%"></div>
+                </div>
+                <div class="progress-info">
+                    <span>@soldTickets sold</span>
+                    <span>@Model.AvailableTickets remaining</span>
+                </div>
+            </div>
+
+            <!-- Event Details -->
+            <div class="info-card">
+                <h3 class="info-card-title">
+                    <i class="fas fa-info-circle"></i>
+                    Event Details
+                </h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-calendar-start"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Start Date</strong>
+                            <span>@Model.StartDate.ToString("MMM dd, yyyy hh:mm tt")</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>End Date</strong>
+                            <span>@Model.EndDate.ToString("MMM dd, yyyy hh:mm tt")</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Venue</strong>
+                            <span>@Model.Venue.Name</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Address</strong>
+                            <span>@Model.Venue.FullAddress</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Category</strong>
+                            <span class="badge-primary-modern">@Model.Category.Name</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Capacity</strong>
+                            <span>@Model.Venue.Capacity people</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Organizer</strong>
+                            <span>@Model.Organizer.FullName</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="info-item-content">
+                            <strong>Status</strong>
+                            <span class="@(Model.Status == EventTicketing.Models.EventStatus.Active ? "badge-success-modern" : "badge-danger-modern")">@Model.Status</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="info-card">
+                <h3 class="info-card-title">
+                    <i class="fas fa-align-left"></i>
+                    About This Event
+                </h3>
+                <div class="description-content">
+                    @Html.Raw(Model.Description.Replace("\n", "<br />"))
+                </div>
+            </div>
+
+            <!-- Venue Information -->
+            <div class="info-card">
+                <h3 class="info-card-title">
+                    <i class="fas fa-building"></i>
+                    Venue Information
+                </h3>
+                <div class="venue-card">
+                    <h5>@Model.Venue.Name</h5>
+                    <div class="venue-detail">
+                        <strong>Address:</strong>
+                        <span>@Model.Venue.FullAddress</span>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Venue.Description))
+                    {
+                        <div class="venue-detail">
+                            <strong>Description:</strong>
+                            <span>@Model.Venue.Description</span>
+                        </div>
+                    }
+                    <div class="venue-detail">
+                        <strong>Capacity:</strong>
+                        <span>@Model.Venue.Capacity people</span>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Venue.ContactPhone))
+                    {
+                        <div class="venue-detail">
+                            <strong>Contact:</strong>
+                            <span>@Model.Venue.ContactPhone</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+            <!-- Share Card - Now at top right -->
+            <div class="share-card">
+                <h6><i class="fas fa-share-alt"></i> Share This Event</h6>
+                <div class="share-buttons">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=@Html.Encode(currentUrl)" target="_blank" class="btn-share btn-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?url=@Html.Encode(currentUrl)&text=@Html.Encode("Check out this event: " + Model.Title)" target="_blank" class="btn-share btn-twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=@Html.Encode(currentUrl)" target="_blank" class="btn-share btn-linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <button class="btn-share btn-copy" onclick="copyToClipboard()">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="booking-card">
+                <div class="booking-card-header">
+                    <h5>
+                        <i class="fas fa-ticket-alt"></i>
+                        Book Your Tickets
+                    </h5>
+                </div>
+                <div class="booking-card-body">
+                    <div class="price-display">
+                        <div class="price-amount">Rs:@Model.TicketPrice</div>
+                        <div class="price-label">per ticket</div>
+                    </div>
+
+                    <div class="availability-info">
+                        <strong>Available Tickets:</strong>
+                        <span class="availability-badge @(Model.AvailableTickets > 10 ? "badge-success-modern" : Model.AvailableTickets > 0 ? "badge-danger-modern" : "badge-danger-modern")">
+                            @Model.AvailableTickets
+                        </span>
+                    </div>
+
+                    @if (Model.IsAvailable)
+                    {
+                        if (User.Identity.IsAuthenticated)
+                        {
+                            @Html.ActionLink("Book Now", "Book", "Booking", new { eventId = Model.EventId }, new { @class = "btn-book-now" })
+                        }
+                        else
+                        {
+                            <div class="login-alert">
+                                <p>Please login to book tickets</p>
+                                @Html.ActionLink("Login Now", "Login", "Account", null, new { @class = "btn-login" })
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="unavailable-alert">
+                            <strong>Event Not Available</strong>
+                            @if (Model.AvailableTickets == 0)
+                            {
+                                <span>All tickets are sold out!</span>
+                            }
+                            else if (Model.StartDate <= DateTime.Now)
+                            {
+                                <span>Event has already started or ended.</span>
+                            }
+                            else
+                            {
+                                <span>Event is currently unavailable.</span>
+                            }
+                        </div>
+                    }
+
+                    <div class="booking-stats">
+                        <div class="booking-stat">
+                            <span>Total Tickets:</span>
+                            <span>@Model.TotalTickets</span>
+                        </div>
+                        <div class="booking-stat">
+                            <span>Tickets Sold:</span>
+                            <span>@soldTickets</span>
+                        </div>
+                        <div class="booking-stat">
+                            <span>Event ID:</span>
+                            <span>#@Model.EventId</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function copyToClipboard() {
+            const el = document.createElement('textarea');
+            el.value = window.location.href;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            console.log('Event link copied to clipboard!');
+        }
+    </script>
+}

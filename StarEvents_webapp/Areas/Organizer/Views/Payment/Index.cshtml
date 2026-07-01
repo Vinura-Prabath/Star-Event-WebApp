@@ -1,0 +1,397 @@
+﻿@model IEnumerable<EventTicketing.Models.Payment>
+@{
+
+    // Ensure casting is safe and provide an empty list fallback
+    var events = ViewBag.Events as List<EventTicketing.Models.Event> ?? new List<EventTicketing.Models.Event>();
+    var selectedEventId = ViewBag.SelectedEventId as int?;
+    // Applying the requested custom layout
+    Layout = "~/Areas/Organizer/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Global Look (Adapted from ultra-modern Booking Management styles) */
+    .organizer-container {
+        padding: 0 15px;
+    }
+
+    /* Page Header - Ultra Modern with Blue Theme */
+    .page-header-ultra-modern {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
+
+        .page-header-ultra-modern h1 {
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: white;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+            .page-header-ultra-modern h1 i {
+                color: white;
+                font-size: 1.1em;
+            }
+
+    /* Filter Section - Integrated as a card-like element */
+    .filter-section-ultra-modern {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+        .filter-section-ultra-modern .form-select {
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+            .filter-section-ultra-modern .form-select:focus {
+                border-color: #4facfe;
+                box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+            }
+
+    /* Table Container - Main Card */
+    .table-card-ultra-modern {
+        background: white;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    /* Table Styles - Ultra Modern with Unified Dark Blue Headers */
+    .table-ultra-modern {
+        width: 100%;
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        /* Unified Solid Dark Blue for All Headers, White Bold Text */
+        .table-ultra-modern thead th {
+            color: white !important;
+            font-weight: 900 !important;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            padding: 18px 25px;
+            border: none;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05);
+            position: relative;
+            background: #4facfe !important; /* Solid dark blue color */
+        }
+
+    /* Remove individual header classes as they are now unified */
+    .header-payment-id, .header-booking-ref, .header-event, .header-customer, .header-amount, .header-status, .header-date, .header-details {
+        background: #4facfe !important; /* Solid dark blue color */
+    }
+
+    .table-ultra-modern tbody td {
+        padding: 18px 25px;
+        color: #343a40;
+        border-bottom: 1px solid #f1f3f5;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .table-ultra-modern tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-ultra-modern tbody tr:hover {
+        background-color: #f6f7fa;
+    }
+
+    /* Badge Styles */
+    .table-ultra-modern .badge {
+        font-size: 0.85em;
+        padding: 0.5em 0.8em;
+        font-weight: 500;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Action Buttons - Square Shape */
+    .btn-action {
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .btn-action-view {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+        .btn-action-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+            color: white;
+        }
+
+    /* Payment ID Specific Styling - Black and Bold */
+    .payment-id {
+        color: #000 !important;
+        font-weight: bold !important;
+        font-size: 1rem;
+    }
+
+    /* Modal Specific Styles - Adapted for Details with Blue Theme */
+    .modal-content-details {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header-details {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        padding: 20px;
+    }
+
+        .modal-header-details .payment-id-modal {
+            color: white !important;
+            font-weight: bold !important;
+            font-size: 1.1rem;
+        }
+
+    .btn-close-white {
+        filter: invert(1);
+    }
+
+    /* Empty State - Ultra Modern */
+    .empty-state-ultra-modern {
+        background: #fcfcfc;
+        border-radius: 15px;
+        padding: 60px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        margin-top: 30px;
+        border: 2px dashed #e9ecef;
+    }
+
+        .empty-state-ultra-modern i {
+            font-size: 3rem;
+            color: #adb5bd;
+            margin-bottom: 15px;
+        }
+
+        .empty-state-ultra-modern h4 {
+            font-weight: 800;
+            color: #343a40;
+        }
+
+    /* Additional Enhancements for Payment Specifics */
+    .fw-bold-amount {
+        font-weight: 700;
+        color: #28a745;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-header-ultra-modern {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .table-ultra-modern thead th {
+            padding: 12px 15px;
+            font-size: 0.8rem;
+        }
+
+        .table-ultra-modern tbody td {
+            padding: 12px 15px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="organizer-container">
+    <div class="page-header-ultra-modern">
+        <h1>
+            <i class="bi bi-credit-card me-2"></i> Payment Management
+        </h1>
+        <div class="btn-toolbar">
+            <!-- Optional: Add a refresh or export button if needed -->
+        </div>
+    </div>
+
+    @* --- Filter Section --- *@
+    <div class="filter-section-ultra-modern">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="eventId" class="form-label fw-bold text-dark">Filter by Event:</label>
+                <select name="eventId" id="eventId" class="form-select">
+                    <option value="">All Events</option>
+                    @foreach (var ev in events)
+                    {
+                        <option value="@ev.EventId" selected="@(selectedEventId == ev.EventId ? "selected" : null)">
+                            @ev.Title
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label for="startDate" class="form-label fw-bold text-dark">Start Date:</label>
+                <input type="date" name="startDate" id="startDate" class="form-control"
+                       value="@ViewBag.StartDate" />
+            </div>
+
+            <div class="col-md-3">
+                <label for="endDate" class="form-label fw-bold text-dark">End Date:</label>
+                <input type="date" name="endDate" id="endDate" class="form-control"
+                       value="@ViewBag.EndDate" />
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100" style="background-color:#4facfe; border:none;">
+                    <i class="bi bi-filter-circle me-1"></i> Apply Filter
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <div class="table-card-ultra-modern">
+        @if (!Model.Any())
+        {
+            <div class="empty-state-ultra-modern">
+                <i class="bi bi-inbox"></i>
+                <h4 class="mb-2">No Payment Records</h4>
+                <p class="text-muted mb-0">No payment transactions were found for the selected events.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-ultra-modern align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="header-payment-id">Payment ID</th>
+                            <th scope="col" class="header-booking-ref">Booking Ref</th>
+                            <th scope="col" class="header-event">Event</th>
+                            <th scope="col" class="header-customer">Customer</th>
+                            <th scope="col" class="text-end header-amount">Amount</th>
+                            <th scope="col" class="text-center header-status">Status</th>
+                            <th scope="col" class="header-date">Payment Date</th>
+                            <th scope="col" class="text-center header-details">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var payment in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="payment-id">@payment.PaymentId</span>
+                                </td>
+                                <td>@payment.Booking?.BookingReference</td>
+                                <td>@payment.Booking?.Event?.Title</td>
+                                <td>@payment.Booking?.User ?.FullName</td>
+                                <td class="text-end">
+                                    <span class="fw-bold-amount">Rs. @payment.Amount.ToString("N2")</span>
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var statusClass = payment.Status.ToString() switch
+                                        {
+                                            "Completed" => "bg-success",
+                                            "Failed" => "bg-danger",
+                                            _ => "bg-warning text-dark" // Pending
+                                        };
+                                    }
+                                    <span class="badge @statusClass">
+                                        @payment.Status
+                                    </span>
+                                </td>
+                                <td>@payment.PaymentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-action btn-action-view" data-bs-toggle="modal" data-bs-target="#paymentModal-@payment.PaymentId" aria-label="View Details" title="View Details">
+                                        <i class="bi bi-eye me-1"></i> View
+                                    </button>
+
+                                    @* --- Modal: Payment Details --- *@
+                                    <div class="modal fade" id="paymentModal-@payment.PaymentId" tabindex="-1" aria-labelledby="paymentModalLabel-@payment.PaymentId" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                                            <div class="modal-content modal-content-details">
+                                                <div class="modal-header modal-header-details">
+                                                    <h5 class="modal-title" id="paymentModalLabel-@payment.PaymentId">Payment Details <span class="payment-id-modal fw-normal fs-6 ms-2">#@payment.PaymentId</span></h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body p-4">
+                                                    <div class="row mb-4">
+                                                        <div class="col-md-6">
+                                                            <h6 class="fw-bold text-primary mb-3">Booking Summary</h6>
+                                                            <dl class="row mb-0">
+                                                                <dt class="col-sm-4">Booking Ref</dt>
+                                                                <dd class="col-sm-8">@payment.Booking?.BookingReference</dd>
+
+                                                                <dt class="col-sm-4">Event</dt>
+                                                                <dd class="col-sm-8">@payment.Booking?.Event?.Title</dd>
+
+                                                                <dt class="col-sm-4">Customer</dt>
+                                                                <dd class="col-sm-8">@payment.Booking?.User ?.FullName</dd>
+                                                            </dl>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <h6 class="fw-bold text-primary mb-3">Transaction Info</h6>
+                                                            <dl class="row">
+                                                                <dt class="col-sm-4">Amount Paid</dt>
+                                                                <dd class="col-sm-8"><span class="fw-bold text-success">Rs. @payment.Amount.ToString("N2")</span></dd>
+
+                                                                <dt class="col-sm-4">Status</dt>
+                                                                <dd class="col-sm-8"><span class="badge @statusClass">@payment.Status</span></dd>
+
+                                                                <dt class="col-sm-4">Payment Date</dt>
+                                                                <dd class="col-sm-8">@payment.PaymentDate.ToString("f")</dd>
+                                                            </dl>
+                                                        </div>
+                                                    </div>
+
+                                                    <h6 class="fw-bold text-primary mb-3">Other Information</h6>
+                                                    <dl class="row">
+                                                        <dt class="col-sm-3">Quantity</dt>
+                                                        <dd class="col-sm-9">@payment.Booking?.Quantity</dd>
+
+                                                        <dt class="col-sm-3">Event Ticket Details</dt>
+                                                        <dd class="col-sm-9">@payment.Booking?.Event?.TicketDetails ?? "N/A"</dd>
+                                                    </dl>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary btn-action" data-bs-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@* Include Bootstrap Icons (assuming it's linked in your layout) *@
+@* <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> *@

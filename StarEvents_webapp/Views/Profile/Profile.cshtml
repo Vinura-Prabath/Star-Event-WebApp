@@ -1,0 +1,431 @@
+﻿@model EventTicketing.Models.User
+@{
+    ViewBag.Title = "Profile";
+}
+
+<style>
+    .profile-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px 24px 0 0;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+        .profile-avatar i {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+    .profile-header h2 {
+        color: white;
+        font-weight: 800;
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    .profile-role {
+        display: inline-block;
+        background: rgba(255,255,255,0.25);
+        backdrop-filter: blur(10px);
+        padding: 8px 24px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 0 0 24px 24px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+    }
+
+    .profile-card-body {
+        padding: 40px;
+    }
+
+    .section-title {
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #f3f4f6;
+        position: relative;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            color: #667eea;
+            margin-right: 10px;
+        }
+
+    .form-group-modern {
+        margin-bottom: 24px;
+    }
+
+    .form-label-modern {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        display: block;
+    }
+
+    .form-control-modern {
+        border: 2px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .form-control-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-control-modern:read-only {
+            background: #f9fafb;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+    .input-icon-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 1.1rem;
+    }
+
+    .input-icon-wrapper .form-control-modern {
+        padding-left: 50px;
+    }
+
+    .form-text-modern {
+        display: flex;
+        align-items: center;
+        margin-top: 8px;
+        color: #6b7280;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+        .form-text-modern i {
+            margin-right: 6px;
+            color: #667eea;
+        }
+
+    .btn-update-profile {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 14px;
+        padding: 14px 40px;
+        font-weight: 700;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        width: 100%;
+        margin-top: 10px;
+    }
+
+        .btn-update-profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-update-profile i {
+            margin-right: 10px;
+        }
+
+    .alert-modern {
+        border-radius: 16px;
+        border: none;
+        padding: 18px 24px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+    }
+
+        .alert-modern i {
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    .validation-message {
+        color: #dc2626;
+        font-size: 0.85rem;
+        margin-top: 6px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+
+        .validation-message i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .info-card {
+        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        border: 2px solid #e5e7eb;
+    }
+
+    .info-card-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        color: white;
+        font-size: 1.3rem;
+    }
+
+    .info-card-label {
+        font-size: 0.85rem;
+        color: #6b7280;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-card-value {
+        font-size: 1.1rem;
+        color: #1a1a1a;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    @@media (max-width: 768px) {
+        .profile-header {
+            padding: 30px 20px;
+        }
+
+        .profile-card-body {
+            padding: 30px 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+        }
+
+            .profile-avatar i {
+                font-size: 3rem;
+            }
+
+        .profile-header h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h2>@Model.FirstName @Model.LastName</h2>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <span class="profile-role">
+                <i class="fas fa-id-badge"></i>
+                @if (User.IsInRole("Admin"))
+                {
+                    <text>Administrator</text>
+                }
+                else if (User.IsInRole("Organizer"))
+                {
+                    <text>Event Organizer</text>
+                }
+                else
+                {
+                    <text>Customer</text>
+                }
+            </span>
+        }
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-card-body">
+            @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+            {
+                <div class="alert-modern alert-success-modern">
+                    <i class="fas fa-check-circle"></i>
+                    <span>@ViewBag.Message</span>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @using (Html.BeginForm("Profile", "UserAccount", FormMethod.Post, new { @class = "profile-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                @* This block displays the error message and the detailed list of errors *@
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-modern alert-danger-modern">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Please correct the errors below and try again.</span>
+                        @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
+                    </div>
+                }
+
+                <h3 class="section-title">
+                    <i class="fas fa-user-edit"></i> Personal Information
+                </h3>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group-modern">
+                            @Html.LabelFor(m => m.FirstName, new { @class = "form-label-modern" })
+                            <div class="input-icon-wrapper">
+                                <i class="input-icon fas fa-user"></i>
+                                @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control-modern", placeholder = "Enter first name" })
+                            </div>
+                            @if (Html.ViewData.ModelState["FirstName"]?.Errors.Count > 0)
+                            {
+                                <div class="validation-message">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    @Html.ValidationMessageFor(m => m.FirstName)
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group-modern">
+                            @Html.LabelFor(m => m.LastName, new { @class = "form-label-modern" })
+                            <div class="input-icon-wrapper">
+                                <i class="input-icon fas fa-user"></i>
+                                @Html.TextBoxFor(m => m.LastName, new { @class = "form-control-modern", placeholder = "Enter last name" })
+                            </div>
+                            @if (Html.ViewData.ModelState["LastName"]?.Errors.Count > 0)
+                            {
+                                <div class="validation-message">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    @Html.ValidationMessageFor(m => m.LastName)
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group-modern">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label-modern" })
+                    <div class="input-icon-wrapper">
+                        <i class="input-icon fas fa-envelope"></i>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control-modern", @readonly = "readonly", placeholder = "your@email.com" })
+                    </div>
+                    <small class="form-text-modern">
+                        <i class="fas fa-lock"></i>
+                        Email address is locked and cannot be changed
+                    </small>
+                </div>
+
+                <div class="form-group-modern">
+                    @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label-modern" })
+                    <div class="input-icon-wrapper">
+                        <i class="input-icon fas fa-phone"></i>
+                        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control-modern", placeholder = "+1 234 567 8900" })
+                    </div>
+                    @if (Html.ViewData.ModelState["PhoneNumber"]?.Errors.Count > 0)
+                    {
+                        <div class="validation-message">
+                            <i class="fas fa-exclamation-circle"></i>
+                            @Html.ValidationMessageFor(m => m.PhoneNumber)
+                        </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn-update-profile">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            }
+        </div>
+    </div>
+</div>

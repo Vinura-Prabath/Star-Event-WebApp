@@ -1,0 +1,486 @@
+﻿@model StarEvents_webapp.Models.ViewModels.DashboardViewModel
+@{
+    Layout = "~/Areas/Organizer/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Same styles as Admin — kept for consistency */
+    .dashboard-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+        .dashboard-header h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+    .dashboard-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-action {
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+    .stat-card {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 15px;
+        color: white;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .stat-card.sales {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stat-card.events {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    .stat-icon {
+        font-size: 3rem;
+        opacity: 0.3;
+        float: right;
+        margin-top: -20px;
+    }
+
+    /* Section styles and tables (same as admin) */
+    .section-header {
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #1a1a1a;
+        margin: 0;
+    }
+
+    .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .event-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+    .event-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .event-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .event-placeholder i {
+            font-size: 3rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+    .event-card-body {
+        padding: 20px;
+    }
+
+        .event-card-body h5 {
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+    .event-stats {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+        .event-stats i {
+            color: #4facfe;
+        }
+
+    .event-revenue {
+        font-size: 1.3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .orders-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .orders-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+        .orders-header h3 {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+    .btn-view-all {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 24px;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-view-all:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+    .table-modern {
+        width: 100%;
+        margin: 0;
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+
+            .table-modern thead th {
+                padding: 16px;
+                font-weight: 700;
+                color: #374151;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                border: none;
+            }
+
+        .table-modern tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f3f4f6;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+    .order-id {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+
+    .status-confirmed {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .status-completed {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        color: #1e40af;
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+        .empty-state-icon i {
+            font-size: 3rem;
+            color: #9ca3af;
+        }
+
+    .empty-state h5 {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Welcome, @ViewBag.OrganizerName 👋</h1>
+        <div class="dashboard-actions">
+            <button type="button" class="btn btn-sm btn-outline-secondary btn-action">
+                <i class="fas fa-download me-1"></i> Export
+            </button>
+            <button type="button" class="btn btn-sm btn-primary btn-action" onclick="location.reload();">
+                <i class="fas fa-sync-alt me-1"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="stat-card sales">
+                <i class="fas fa-dollar-sign stat-icon"></i>
+                <h2 class="stat-number">LKR @Model.TotalSales.ToString("N2")</h2>
+                <p class="stat-label">Total Sales</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card events">
+                <i class="fas fa-calendar-alt stat-icon"></i>
+                <h2 class="stat-number">@Model.TotalEvents.ToString("N0")</h2>
+                <p class="stat-label">Total Events</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPULAR EVENTS -->
+    <div class="section-header">
+        <h3 class="section-title">Most Popular Events</h3>
+    </div>
+
+    @if (Model.PopularEvents != null && Model.PopularEvents.Any())
+    {
+        <div class="events-grid">
+            @foreach (var eventItem in Model.PopularEvents)
+            {
+                <div class="event-card">
+                    @if (!string.IsNullOrEmpty(eventItem.ImageUrl))
+                    {
+                        <img src="@eventItem.ImageUrl" alt="@eventItem.Title" class="event-image" />
+                    }
+                    else
+                    {
+                        <div class="event-placeholder"><i class="fas fa-calendar-alt"></i></div>
+                    }
+                    <div class="event-card-body">
+                        <h5>@eventItem.Title</h5>
+                        <div class="event-stats">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>@eventItem.BookingCount bookings</span>
+                        </div>
+                        <div class="event-revenue">
+                            LKR @eventItem.TotalRevenue.ToString("N2")
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h5>No Popular Events</h5>
+            <p>No event data available yet.</p>
+        </div>
+    }
+
+    <!-- RECENT ORDERS -->
+    <div class="orders-card">
+        <div class="orders-header">
+            <h3>Recent Orders</h3>
+            <a href="@Url.Action("Payment", "Dashboard", new { area = "Organizer" })" class="btn-view-all">
+                <i class="fas fa-list me-1"></i> Show All
+            </a>
+        </div>
+
+        @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+        {
+            <div class="table-responsive">
+                <table class="table-modern">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Event</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td><span class="order-id">#@order.PaymentId</span></td>
+                                <td>@order.CustomerName</td>
+                                <td><strong>@order.EventTitle</strong></td>
+                                <td><strong>LKR @order.Amount.ToString("N2")</strong></td>
+                                <td>@order.PaymentDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    @if (order.Status == "Confirmed")
+                                    {
+                                        <span class="status-badge status-confirmed">Confirmed</span>
+                                    }
+                                    else if (order.Status == "Completed")
+                                    {
+                                        <span class="status-badge status-completed">Completed</span>
+                                    }
+                                    else if (order.Status == "Cancelled")
+                                    {
+                                        <span class="status-badge status-cancelled">Cancelled</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-pending">@order.Status</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="fas fa-receipt"></i></div>
+                <h5>No Recent Orders</h5>
+                <p>No order data available at the moment.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Animated counters for stats
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const isSalesCard = counter.closest('.stat-card').classList.contains('sales');
+                const textContent = counter.textContent.replace('LKR', '').trim().replace(/,/g, '');
+                const target = isSalesCard ? (parseFloat(textContent) || 0) : (parseInt(textContent) || 0);
+                if (target === 0) return;
+
+                let current = 0;
+                const duration = 1000;
+                const steps = 50;
+                const increment = target / steps;
+                const interval = duration / steps;
+                const lkrPrefix = isSalesCard ? 'LKR ' : '';
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    let formatted = isSalesCard
+                        ? current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                        : Math.floor(current).toLocaleString('en-US');
+                    counter.textContent = lkrPrefix + formatted;
+                }, interval);
+            });
+        });
+    </script>
+}

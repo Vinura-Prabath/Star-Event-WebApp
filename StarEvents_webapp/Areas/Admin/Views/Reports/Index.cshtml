@@ -1,0 +1,1020 @@
+﻿@* The master layout file for the admin area. *@
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+    /* ------------------- General Layout and Colors ------------------- */
+    .reports-container {
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .reports-header h1 {
+        font-weight: 900;
+        font-size: 2.5rem;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 30px;
+    }
+
+    /* ------------------- Filter Section Styling ------------------- */
+    .filter-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .filter-row {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .report-type-selector {
+        background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        border-radius: 16px;
+        padding: 20px;
+        width: 250px;
+        flex-shrink: 0;
+    }
+
+        .report-type-selector label {
+            font-weight: 800;
+            color: #374151;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .report-type-selector select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .report-type-selector select:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+    .dynamic-filters {
+        display: flex;
+        gap: 20px;
+        flex-grow: 1;
+        align-items: flex-end;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        min-width: 180px;
+    }
+
+        .filter-group label {
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+    .btn-generate {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 32px;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        align-self: flex-end;
+        height: 50px;
+    }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+    /* ------------------- Results Table Section ------------------- */
+    .results-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+    /* Table Container: enforces the fixed height and scroll */
+    .table-container {
+        max-height: 350px;
+        overflow-y: auto;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        margin-top: 20px;
+    }
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .report-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            .report-table thead th {
+                padding: 16px;
+                font-weight: 800;
+                color: white;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+            }
+
+        .report-table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .report-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .report-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+    /* Loading and Empty States */
+    .loading-spinner, .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: #9ca3af;
+    }
+
+    .loading-spinner {
+        display: none;
+    }
+
+    .spinner {
+        border: 4px solid #f3f4f6;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    /* Chart Layout and Styling */
+    .chart-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .chart-card {
+        background: #f9fafb;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        min-height: 300px;
+    }
+
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+    /* User Chart - Two rows layout */
+    .user-charts-wrapper {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .user-charts-wrapper .chart-card {
+        grid-column: span 1;
+    }
+
+    @@media (max-width: 1024px) {
+        .filter-row {
+            flex-direction: column;
+        }
+
+        .report-type-selector {
+            width: 100%;
+        }
+
+        .dynamic-filters {
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .filter-group {
+            min-width: 45%;
+        }
+
+        .btn-generate {
+            width: 100%;
+            margin-top: 10px;
+            height: auto;
+        }
+
+        .chart-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .user-charts-wrapper {
+            grid-column: span 1;
+            grid-template-columns: 1fr;
+        }
+
+        .user-charts-wrapper .chart-card {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+<div class="reports-container">
+    <div class="reports-header">
+        <h1><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="report-type-selector">
+                <label>Report Type</label>
+                <select id="reportType" onchange="updateDynamicFilters()">
+                    <option value="">Select Report Type</option>
+                    <option value="sales">Sales Report</option>
+                    <option value="user">User Report</option>
+                    <option value="event">Event Report</option>
+                </select>
+            </div>
+
+            <div class="dynamic-filters" id="dynamicFilters">
+                <div class="empty-state">
+                    <i class="fas fa-filter"></i>
+                    <p>Select a Report Type to load filters.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section" id="resultsSection" style="display: none;">
+        <h2 class="section-title">
+            <i class="fas fa-table"></i>
+            <span id="reportTitle">Report Results</span>
+        </h2>
+
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Generating report...</p>
+        </div>
+
+        <div id="chartSection" class="chart-grid" style="display: none;">
+            <!-- Sales Charts -->
+            <div id="salesChart1Card" class="chart-card" style="display: none;">
+                <h3>Daily Revenue Trend</h3>
+                <canvas id="salesLineChart"></canvas>
+            </div>
+            <div id="salesChart2Card" class="chart-card" style="display: none;">
+                <h3>Revenue by Event</h3>
+                <canvas id="salesBarChart"></canvas>
+            </div>
+
+            <!-- User Charts - Single chart card -->
+            <div id="userChartCard" class="chart-card" style="display: none; grid-column: span 2;">
+                <h3>User Registrations Over Time (by Role)</h3>
+                <canvas id="userLineChart"></canvas>
+            </div>
+
+            <!-- Event Charts -->
+            <div id="eventChart1Card" class="chart-card" style="display: none;">
+                <h3>Events Created Over Time</h3>
+                <canvas id="eventLineChart"></canvas>
+            </div>
+            <div id="eventChart2Card" class="chart-card" style="display: none;">
+                <h3>Customers per Event</h3>
+                <canvas id="eventBarChart"></canvas>
+            </div>
+        </div>
+        <div class="table-container" id="tableContainer" style="display: none;">
+            <table class="report-table" id="reportTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // ========================================
+        // ROLE COLORS MAP - 3 MAIN ROLES
+        // ========================================
+        const roleColors = {
+            'Admin': '#667eea',        // Purple/Blue
+            'Organizer': '#f97316',    // Orange
+            'Customer': '#22c55e'      // Green
+        };
+
+        function getRoleColor(role) {
+            return roleColors[role] || '#9ca3af';
+        }
+
+        // ========================================
+        // GLOBAL CHART STORAGE
+        // ========================================
+        let currentCharts = {};
+
+        // ========================================
+        // DESTROY CHARTS
+        // ========================================
+        function destroyCharts() {
+            Object.keys(currentCharts).forEach(chartId => {
+                if (currentCharts[chartId]) {
+                    try {
+                        currentCharts[chartId].destroy();
+                    } catch (e) {
+                        console.warn('Error destroying chart:', e);
+                    }
+                }
+            });
+            currentCharts = {};
+            document.querySelectorAll('.chart-card').forEach(card => card.style.display = 'none');
+            document.getElementById('chartSection').style.display = 'none';
+        }
+
+        // ========================================
+        // UPDATE DYNAMIC FILTERS
+        // ========================================
+        function updateDynamicFilters() {
+            const reportType = document.getElementById('reportType').value;
+            const dynamicFilters = document.getElementById('dynamicFilters');
+            let filtersHTML = '';
+
+            document.getElementById('resultsSection').style.display = 'none';
+            destroyCharts();
+
+            if (reportType === 'sales') {
+                let eventOptions = '';
+        @if (ViewBag.Events != null)
+        {
+            foreach (var evt in ViewBag.Events)
+            {
+                @:eventOptions += `<option value="@evt.EventId">@evt.Title</option>`;
+            }
+        }
+
+                filtersHTML = `
+                    <div class="filter-group">
+                        <label>Event</label>
+                        <select id="eventFilter">
+                            <option value="">All Events</option>
+                            ${eventOptions}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button class="btn-generate" onclick="generateReport()">
+                        <i class="fas fa-chart-line"></i> Generate Report
+                    </button>
+                `;
+            } else if (reportType === 'user' || reportType === 'event') {
+                filtersHTML = `
+                    <div class="filter-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button class="btn-generate" onclick="generateReport()">
+                        <i class="fas fa-chart-line"></i> Generate Report
+                    </button>
+                `;
+            } else {
+                filtersHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-filter"></i>
+                        <p>Select a Report Type to load filters.</p>
+                    </div>
+                `;
+            }
+
+            dynamicFilters.innerHTML = filtersHTML;
+        }
+
+        // ========================================
+        // GENERATE REPORT
+        // ========================================
+        async function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const startDate = document.getElementById('startDate')?.value;
+            const endDate = document.getElementById('endDate')?.value;
+            const eventId = document.getElementById('eventFilter')?.value;
+
+            if (!reportType) {
+                alert('Please select a Report Type.');
+                return;
+            }
+
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('tableContainer').style.display = 'none';
+            document.getElementById('tableBody').innerHTML = '';
+            destroyCharts();
+
+            try {
+                let apiUrl = '';
+                let params = new URLSearchParams();
+
+                if (startDate) params.append('startDate', startDate);
+                if (endDate) {
+                    const nextDay = new Date(endDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    params.append('endDate', nextDay.toISOString().split('T')[0]);
+                }
+
+                if (reportType === 'sales') {
+                    if (eventId) params.append('eventId', eventId);
+                    apiUrl = `/Admin/Reports/GetSalesReport?${params.toString()}`;
+                } else if (reportType === 'user') {
+                    apiUrl = `/Admin/Reports/GetUserReport?${params.toString()}`;
+                } else if (reportType === 'event') {
+                    apiUrl = `/Admin/Reports/GetEventReport?${params.toString()}`;
+                }
+
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.success) {
+                    renderReportTable(reportType, data.tableData);
+                    renderReportCharts(reportType, data.chartData);
+                } else {
+                    alert('Error generating report: ' + (data.message || 'An unknown error occurred.'));
+                    document.getElementById('resultsSection').style.display = 'none';
+                }
+            } catch (error) {
+                alert('A network or server error occurred: ' + error.message);
+                document.getElementById('resultsSection').style.display = 'none';
+            } finally {
+                document.getElementById('loadingSpinner').style.display = 'none';
+            }
+        }
+
+        // ========================================
+        // RENDER TABLE
+        // ========================================
+        function renderReportTable(reportType, tableData) {
+            const tableHead = document.getElementById('tableHead');
+            const tableBody = document.getElementById('tableBody');
+            let headers = [];
+            let title = '';
+
+            if (reportType === 'sales') {
+                title = 'Sales Transaction Details';
+                headers = ['Payment ID', 'Customer Name', 'Event Title', 'Amount (LKR)', 'Payment Date', 'Status'];
+            } else if (reportType === 'user') {
+                title = 'User Registration Details';
+                headers = ['User ID', 'User Name', 'Email', 'Phone Number', 'Role', 'Created At'];
+            } else if (reportType === 'event') {
+                title = 'Event Summary and Attendance';
+                headers = ['Event ID', 'Title', 'Date', 'Location', 'Tickets Sold', 'Unique Customers', 'Venue Capacity'];
+            }
+
+            document.getElementById('reportTitle').textContent = title;
+            tableHead.innerHTML = '<tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+
+            if (!tableData || tableData.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="${headers.length}" class="empty-state">No data found for the selected criteria.</td></tr>`;
+            } else {
+                tableBody.innerHTML = tableData.map(row => {
+                    if (reportType === 'sales') {
+                        return `
+                            <tr>
+                                <td>#${row.paymentId}</td>
+                                <td>${row.customerName}</td>
+                                <td>${row.eventTitle}</td>
+                                <td>LKR ${row.amount.toFixed(2)}</td>
+                                <td>${row.paymentDate}</td>
+                                <td>${row.status}</td>
+                            </tr>
+                        `;
+                    } else if (reportType === 'user') {
+                        return `
+                            <tr>
+                                <td>#${row.userId}</td>
+                                <td>${row.userName}</td>
+                                <td>${row.email}</td>
+                                <td>${row.phoneNumber}</td>
+                                <td>${row.role}</td>
+                                <td>${row.createdAt}</td>
+                            </tr>
+                        `;
+                    } else if (reportType === 'event') {
+                        return `
+                            <tr>
+                                <td>#${row.eventId}</td>
+                                <td>${row.title}</td>
+                                <td>${row.date}</td>
+                                <td>${row.location}</td>
+                                <td>${row.ticketsSold}</td>
+                                <td>${row.customers}</td>
+                                <td>${row.capacity}</td>
+                            </tr>
+                        `;
+                    }
+                    return '';
+                }).join('');
+            }
+
+            document.getElementById('tableContainer').style.display = 'block';
+        }
+
+        // ========================================
+        // RENDER CHARTS
+        // ========================================
+        function renderReportCharts(reportType, chartData) {
+            document.querySelectorAll('.chart-card').forEach(card => card.style.display = 'none');
+            document.getElementById('chartSection').style.display = 'none';
+
+            if (!chartData) {
+                return;
+            }
+
+            document.getElementById('chartSection').style.display = 'grid';
+
+            if (reportType === 'sales') {
+                document.getElementById('salesChart1Card').style.display = 'block';
+                document.getElementById('salesChart2Card').style.display = 'block';
+
+                if (chartData.revenueByDate && chartData.revenueByDate.length > 0) {
+                    renderLineChart('salesLineChart', chartData.revenueByDate, 'date', 'revenue', 'Total Revenue (LKR)', '#667eea');
+                } else {
+                    document.getElementById('salesChart1Card').style.display = 'none';
+                }
+
+                if (chartData.revenueByEvent && chartData.revenueByEvent.length > 0) {
+                    renderBarChart('salesBarChart', chartData.revenueByEvent, 'eventTitle', 'revenue', 'Revenue by Event (LKR)', ['#667eea', '#764ba2', '#a24ba2', '#ea667e', '#f97316']);
+                } else {
+                    document.getElementById('salesChart2Card').style.display = 'none';
+                }
+
+            } else if (reportType === 'user') {
+                console.log('👤 User Report - chartData:', JSON.stringify(chartData));
+                
+                // Show the chart card
+                document.getElementById('userChartCard').style.display = 'block';
+
+                if (chartData.registrationsByDate && chartData.registrationsByDate.length > 0) {
+                    console.log('✓ Data found:', chartData.registrationsByDate.length, 'items');
+                    renderUserLineChart(chartData.registrationsByDate);
+                } else {
+                    console.log('❌ No registrationsByDate data found');
+                    document.getElementById('userChartCard').style.display = 'none';
+                }
+
+            } else if (reportType === 'event') {
+                document.getElementById('eventChart1Card').style.display = 'block';
+                document.getElementById('eventChart2Card').style.display = 'block';
+
+                if (chartData.eventsByDate && chartData.eventsByDate.length > 0) {
+                    renderLineChart('eventLineChart', chartData.eventsByDate, 'date', 'count', 'Events Created', '#f97316');
+                } else {
+                    document.getElementById('eventChart1Card').style.display = 'none';
+                }
+
+                if (chartData.customersByEvent && chartData.customersByEvent.length > 0) {
+                    renderBarChart('eventBarChart', chartData.customersByEvent, 'eventTitle', 'customers', 'Customers per Event', ['#f97316', '#fb923c', '#fdb462', '#fed7aa']);
+                } else {
+                    document.getElementById('eventChart2Card').style.display = 'none';
+                }
+            }
+        }
+
+        // ========================================
+        // USER LINE CHART - 3 LINES BY ROLE
+        // ========================================
+        function renderUserLineChart(data) {
+            console.log('📈 renderUserLineChart - Data received:', data);
+            
+            if (!data || data.length === 0) {
+                console.log('❌ No user chart data');
+                document.getElementById('userChartCard').style.display = 'none';
+                return;
+            }
+
+            try {
+                const canvas = document.getElementById('userLineChart');
+                if (!canvas) {
+                    console.error('❌ Canvas not found: userLineChart');
+                    return;
+                }
+
+                if (currentCharts['userLineChart']) {
+                    currentCharts['userLineChart'].destroy();
+                }
+
+                const ctx = canvas.getContext('2d');
+
+                // Get unique dates
+                const uniqueDates = [...new Set(data.map(item => item.date))].sort();
+                console.log('Dates:', uniqueDates);
+
+                // Create datasets for each role: Admin, Organizer, Customer
+                const roles = ['Admin', 'Organizer', 'Customer'];
+                const datasets = [];
+
+                roles.forEach(role => {
+                    const roleData = data.filter(item => item.role === role);
+                    console.log(`Role: ${role}, Count: ${roleData.length}`);
+
+                    // Map data for all dates
+                    const dataPoints = uniqueDates.map(date => {
+                        const found = roleData.find(item => item.date === date);
+                        return found ? found.count : 0;
+                    });
+
+                    const color = getRoleColor(role);
+
+                    datasets.push({
+                        label: role,
+                        data: dataPoints,
+                        borderColor: color,
+                        backgroundColor: color + '33',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: color,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 7,
+                        tension: 0.3,
+                        borderDash: []
+                    });
+                });
+
+                console.log('Creating chart with', datasets.length, 'datasets');
+
+                currentCharts['userLineChart'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: uniqueDates,
+                        datasets: datasets
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: { size: 13, weight: 'bold' },
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 },
+                                displayColors: true
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: Math.max(...datasets.flatMap(d => d.data)) + 5,
+                                grid: {
+                                    color: 'rgba(200, 200, 200, 0.1)',
+                                    drawBorder: true
+                                },
+                                ticks: {
+                                    font: { size: 11 },
+                                    stepSize: 1
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Number of Users',
+                                    font: { size: 12, weight: 'bold' }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: 'rgba(200, 200, 200, 0.05)',
+                                    drawBorder: true
+                                },
+                                ticks: {
+                                    font: { size: 11 }
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Date',
+                                    font: { size: 12, weight: 'bold' }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                console.log('✓✓ User line chart created successfully with 3 lines');
+            } catch (error) {
+                console.error('❌ Error rendering user line chart:', error);
+                document.getElementById('userChartCard').style.display = 'none';
+            }
+        }
+
+        // ========================================
+        // USER ROLES PIE CHART
+        // ========================================
+        function renderUserRolesPieChart(usersByRole) {
+            if (!usersByRole || usersByRole.length === 0) {
+                document.getElementById('userRolesCard').style.display = 'none';
+                return;
+            }
+
+            try {
+                const canvas = document.getElementById('userRolesChart');
+                if (!canvas) {
+                    console.error('Canvas not found: userRolesChart');
+                    return;
+                }
+
+                if (currentCharts['userRolesChart']) {
+                    currentCharts['userRolesChart'].destroy();
+                }
+
+                const ctx = canvas.getContext('2d');
+                const roles = usersByRole.map(item => item.role);
+                const counts = usersByRole.map(item => item.count);
+                const colors = roles.map(role => getRoleColor(role));
+
+                currentCharts['userRolesChart'] = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: roles,
+                        datasets: [{
+                            data: counts,
+                            backgroundColor: colors,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: { size: 12, weight: '600' },
+                                    padding: 15
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                bodyFont: { size: 12 }
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error rendering user roles pie chart:', error);
+            }
+        }
+
+        // ========================================
+        // LINE CHART (Generic)
+        // ========================================
+        function renderLineChart(canvasId, data, xAxisKey, yAxisKey, label, borderColor) {
+            try {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) {
+                    console.error('Canvas not found:', canvasId);
+                    return;
+                }
+
+                if (currentCharts[canvasId]) {
+                    currentCharts[canvasId].destroy();
+                }
+
+                const ctx = canvas.getContext('2d');
+                const labels = data.map(item => item[xAxisKey]);
+                const values = data.map(item => item[yAxisKey]);
+
+                currentCharts[canvasId] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: values,
+                            borderColor: borderColor,
+                            backgroundColor: borderColor + '33',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 5,
+                            pointBackgroundColor: borderColor,
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                labels: { font: { size: 12, weight: '600' }, padding: 15 }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 },
+                                borderColor: borderColor,
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(200, 200, 200, 0.1)' },
+                                ticks: { font: { size: 11 } }
+                            },
+                            x: {
+                                grid: { color: 'rgba(200, 200, 200, 0.1)' },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error rendering line chart:', error);
+            }
+        }
+
+        // ========================================
+        // BAR CHART (Generic)
+        // ========================================
+        function renderBarChart(canvasId, data, xAxisKey, yAxisKey, label, colors) {
+            try {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) {
+                    console.error('Canvas not found:', canvasId);
+                    return;
+                }
+
+                if (currentCharts[canvasId]) {
+                    currentCharts[canvasId].destroy();
+                }
+
+                const ctx = canvas.getContext('2d');
+                const labels = data.map(item => item[xAxisKey]);
+                const values = data.map(item => item[yAxisKey]);
+                const backgroundColor = values.map((_, index) => colors[index % colors.length]);
+
+                currentCharts[canvasId] = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: values,
+                            backgroundColor: backgroundColor,
+                            borderColor: backgroundColor.map(color => color.replace('aa', 'ff')),
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            hoverBackgroundColor: backgroundColor.map(color => color.replace('aa', 'dd'))
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        indexAxis: 'x',
+                        plugins: {
+                            legend: {
+                                display: true,
+                                labels: { font: { size: 12, weight: '600' }, padding: 15 }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(200, 200, 200, 0.1)' },
+                                ticks: { font: { size: 11 } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error rendering bar chart:', error);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', updateDynamicFilters);
+    </script>
+}

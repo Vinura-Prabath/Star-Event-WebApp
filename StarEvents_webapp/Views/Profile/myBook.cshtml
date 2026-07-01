@@ -1,0 +1,497 @@
+﻿@model IEnumerable<EventTicketing.Models.Booking>
+@* Ensure the namespace above is correct: EventTicketing.Models *@
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<style>
+    <text >
+    /* Modern Global Styles */
+    .bookings-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Modern Header Style - Using provided color theme */
+    .modern-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        padding: 40px;
+        margin-bottom: 40px;
+        color: white;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .modern-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+
+        .modern-header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .modern-header h2 {
+            font-weight: 800;
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .modern-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+    /* Booking Item Card Style - Enhanced Modern Design */
+    .booking-item-card {
+        background: white;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-bottom: 24px;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+        .booking-item-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+        }
+
+    .booking-item-header {
+        background: white 100%;
+        color: #764ba2;
+        padding: 20px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .booking-item-header h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+    .booking-item-body {
+        padding: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    @@media (max-width: 768px) {
+        .booking-item-body {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+    }
+
+    .booking-main-info {
+        flex: 1;
+        min-width: 250px;
+    }
+
+        .booking-main-info h5 {
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            color: #1f2937;
+            font-size: 1.4rem;
+        }
+
+        .booking-main-info .event-link {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+            .booking-main-info .event-link:hover {
+                color: #667eea;
+            }
+
+    .booking-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+        .meta-item i {
+            margin-right: 6px;
+            width: 16px;
+            color: #667eea;
+        }
+
+    .booking-details-group {
+        text-align: center;
+        padding: 0 15px;
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+        color: #9ca3af;
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1f2937;
+        display: block;
+    }
+
+    /* Modern Status Badge */
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.2s;
+    }
+
+    .status-confirmed {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    /* Actions Section */
+    .booking-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .btn-modern {
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary-modern {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+        .btn-primary-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+    .btn-danger-modern {
+        background: transparent;
+        color: #ef4444;
+        border: 2px solid #ef4444;
+    }
+
+        .btn-danger-modern:hover {
+            background: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        }
+
+    /* Footer for Booking Date */
+    .booking-item-footer {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-top: 1px solid #e2e8f0;
+        padding: 16px 25px;
+        font-size: 0.9rem;
+        color: #64748b;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .booking-item-footer .icon {
+            margin-right: 6px;
+            color: #667eea;
+        }
+
+    /* Empty State - Modern Design */
+    .empty-state {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 24px;
+        padding: 60px 40px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        margin: 40px 0;
+    }
+
+        .empty-state i {
+            opacity: 0.5;
+            margin-bottom: 24px;
+            color: #9ca3af;
+        }
+
+        .empty-state h4 {
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+
+    .btn-explore {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+        .btn-explore:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+    /* Alert Styles - Modern */
+    .alert-modern {
+        border: none;
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    /* Responsive Adjustments */
+    @@media (max-width: 768px) {
+        .modern-header {
+            padding: 30px 20px;
+            border-radius: 20px;
+        }
+
+            .modern-header h2 {
+                font-size: 2rem;
+            }
+
+        .booking-item-header {
+            padding: 16px 20px;
+        }
+
+        .booking-item-body {
+            padding: 20px;
+        }
+
+        .booking-actions {
+            justify-content: center;
+        }
+
+        .booking-item-footer {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+
+    /* Subtle Animation */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .booking-item-card {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+        .booking-item-card:nth-child(even) {
+            animation-delay: 0.1s;
+        }
+
+    </text ></style>
+
+<div class="bookings-container mt-5">
+
+    <div class="modern-header">
+        <h2 class="mb-0"><i class="fas fa-bookmark me-3"></i> @ViewData["Title"]</h2>
+
+    </div>
+
+    @* Display Status Messages (Success/Error) - Modernized *@
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success-modern alert-dismissible fade show alert-modern" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger-modern alert-dismissible fade show alert-modern" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="far fa-calendar-times fa-4x"></i>
+            <h4 class="mb-3">No Bookings Found</h4>
+            <p class="mb-4">You haven't purchased any tickets yet. Explore exciting events and start booking!</p>
+            <a asp-controller="Home" asp-action="Index" class="btn-explore">
+                <i class="fas fa-search me-2"></i>Explore Events
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var booking in Model)
+            {
+                <div class="col-12">
+                    <div class="booking-item-card">
+                        <div class="booking-item-header">
+                            <h4>
+                                <i class="fas fa-ticket-alt me-2"></i>
+                                <a asp-controller="Event" asp-action="Details" asp-route-id="@booking.Event.EventId" class="event-link">
+                                    @booking.Event?.Title
+                                </a>
+                            </h4>
+                            <div class="status-badge status-@(booking.Status.ToString().ToLower())">
+                                @booking.Status
+                            </div>
+                        </div>
+                        <div class="booking-item-body">
+                            <div class="booking-main-info">
+                                <div class="booking-meta">
+                                    <div class="meta-item">
+                                        <i class="far fa-calendar-alt"></i>
+                                        @booking.Event?.StartDate.ToString("dd MMM yyyy") at @booking.Event?.StartDate.ToString("hh:mm tt")
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        @(booking.Event?.Venue?.Name ?? "Venue N/A")
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-details-group">
+                                <span class="info-label">Tickets</span>
+                                <span class="info-value">@booking.Quantity</span>
+                            </div>
+
+                            <div class="booking-details-group">
+                                <span class="info-label">Amount</span>
+                                <span class="info-value text-success">Rs:@booking.TotalAmount</span>
+                            </div>
+
+                            <div class="booking-details-group booking-actions">
+                                @* FIX 1: Using BookingId property for the Ticket link *@
+                                <a asp-controller="Ticket"
+                                   asp-action="Ticket"
+                                   asp-route-id="@booking.BookingId"
+                                   class="btn-modern btn-primary-modern"
+                                   title="View E-Ticket">
+                                    <i class="fas fa-eye"></i> View E-Ticket
+                                </a>
+
+                                @* Cancel button for Pending bookings only *@
+                                @if (booking.Status.ToString() == "Pending")
+                                {
+                                    <form asp-action="CancelBooking" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to cancel this booking? This action cannot be undone.');">
+                                        @* FIX 2: Using BookingId property for the form submission *@
+                                        <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                                        <button type="submit" class="btn-modern btn-danger-modern">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                        <div class="booking-item-footer">
+                            <span><i class="fas fa-hashtag icon"></i>Booking ID: #@booking.BookingId</span>
+                            <span><i class="fas fa-clock icon"></i>Booked on: @booking.BookingDate.ToString("MMM dd, yyyy")</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

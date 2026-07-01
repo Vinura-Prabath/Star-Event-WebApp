@@ -1,0 +1,547 @@
+﻿@model IEnumerable<EventTicketing.Models.Event>
+
+@{
+    
+    Layout = "~/Areas/Organizer/Views/Shared/_Layout.cshtml";
+
+    // Safe lists
+    var categories = ViewBag.Categories as List<EventTicketing.Models.Category> ?? new List<EventTicketing.Models.Category>();
+    var venues = ViewBag.Venues as List<EventTicketing.Models.Venue> ?? new List<EventTicketing.Models.Venue>();
+
+    var queryCategoryId = Context.Request.Query["categoryId"].ToString();
+    var queryVenueId = Context.Request.Query["venueId"].ToString();
+}
+
+<style>
+    .admin-events-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .page-header {
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+        border-radius: 24px;
+        padding: 30px 40px;
+        margin-bottom: 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+    .page-header-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-header {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-header:hover {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-header-primary {
+        background: white;
+        color: #4facfe;
+        border: none;
+    }
+
+        .btn-header-primary:hover {
+            background: #f3f4f6;
+            color: #4facfe;
+        }
+
+    /* Alert Styles */
+    .alert-modern {
+        border-radius: 16px;
+        border: none;
+        padding: 18px 24px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+    }
+
+        .alert-modern i {
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+    .alert-success-modern {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .alert-danger-modern {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    /* Create Form */
+    .create-form-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .create-form-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+        .create-form-header h4 {
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .create-form-header i {
+            color: #4facfe;
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+
+    .form-modern .form-control,
+    .form-modern .form-select {
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px 18px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .form-modern .form-control:focus,
+        .form-modern .form-select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+    .form-modern textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .btn-create-event {
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-create-event:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+    /* Events Table */
+    .events-table-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .events-table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+        .events-table-header h4 {
+            font-weight: 800;
+            color: #1a1a1a;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .events-table-header i {
+            color: #4facfe;
+            margin-right: 12px;
+        }
+
+    .badge-count {
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .table-modern {
+        width: 100%;
+        margin: 0;
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+
+            .table-modern thead th {
+                padding: 16px;
+                font-weight: 700;
+                color: #374151;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                border: none;
+            }
+
+        .table-modern tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f3f4f6;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .table-modern tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .table-modern tbody tr:hover {
+                background: #f9fafb;
+                transform: scale(1.01);
+            }
+
+    .event-id-badge {
+        background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+        color: white;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .status-badge {
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .status-inactive {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+
+    .btn-action {
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        border: none;
+        font-size: 0.9rem;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+
+        .empty-state-icon i {
+            font-size: 3rem;
+            color: #9ca3af;
+        }
+
+    .empty-state h5 {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-header {
+            padding: 20px;
+        }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+        .create-form-card {
+            padding: 24px;
+        }
+
+        .events-table-card {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .table-modern {
+            min-width: 800px;
+        }
+    }
+</style>
+
+<div class="admin-events-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-calendar-alt me-2"></i> Event Management</h1>
+        </div>
+        <div class="page-header-actions">
+            <button type="button" class="btn btn-header">
+                <i class="fas fa-download me-1"></i> Export
+            </button>
+            <button type="button" class="btn btn-header-primary" onclick="document.getElementById('eventTitle').focus();">
+                <i class="fas fa-plus me-1"></i> Quick Add
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert-modern alert-success-modern">
+            <i class="fas fa-check-circle"></i>
+            <span>@TempData["Message"]</span>
+        </div>
+    }
+    else if (TempData["Error"] != null)
+    {
+        <div class="alert-modern alert-danger-modern">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+    <!-- CREATE EVENT FORM -->
+    <div class="create-form-card">
+        <div class="create-form-header">
+            <h4><i class="fas fa-plus-circle"></i> Add New Event</h4>
+        </div>
+
+        <form asp-area="Organizer" asp-controller="Event" asp-action="Create" method="post" class="row g-3 form-modern" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <!-- Organizer (Auto-filled & Readonly) -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Organizer</label>
+                <input type="text" class="form-control" value="@ViewBag.CurrentOrganizerName" readonly />
+                <input type="hidden" name="OrganizerId" value="@ViewBag.CurrentOrganizerId" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Event Title</label>
+                <input type="text" id="eventTitle" name="Title" class="form-control" placeholder="Enter event title" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Category</label>
+                <select name="CategoryId" class="form-select" required>
+                    <option value="">Select Category</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Venue</label>
+                <select name="VenueId" class="form-select" required>
+                    <option value="">Select Venue</option>
+                    @foreach (var v in venues)
+                    {
+                        <option value="@v.VenueId">@v.Name (@v.City)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label fw-semibold">Ticket Details</label>
+                <input type="text" name="TicketDetails" class="form-control" placeholder="e.g., VIP, General, Early Bird" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Ticket Price ($)</label>
+                <input type="number" name="TicketPrice" class="form-control" step="0.01" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Total Tickets</label>
+                <input type="number" name="TotalTickets" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Start Date</label>
+                <input type="date" name="StartDate" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">End Date</label>
+                <input type="date" name="EndDate" class="form-control" required />
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label fw-semibold">Event Description</label>
+                <textarea name="Description" class="form-control" placeholder="Describe the event..." required></textarea>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label fw-semibold">Event Image</label>
+                <input type="file" name="ImageUrl" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="col-md-12">
+                <button type="submit" class="btn-create-event w-100">
+                    <i class="fas fa-plus me-2"></i> Create Event
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- EVENTS TABLE -->
+    <div class="events-table-card">
+        <div class="events-table-header">
+            <h4><i class="fas fa-list"></i> All Events</h4>
+            <span class="badge-count">@(Model?.Count() ?? 0) Events</span>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table-modern">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Venue</th>
+                            <th>Organizer</th>
+                            <th>Tickets</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ev in Model)
+                        {
+                            <tr>
+                                <td><span class="event-id-badge">#@ev.EventId</span></td>
+                                <td><strong>@ev.Title</strong></td>
+                                <td>@(ev.Category?.Name ?? "N/A")</td>
+                                <td>@(ev.Venue?.Name ?? "N/A")</td>
+                                <td>@ViewBag.CurrentOrganizerName</td>
+                                <td>@ev.TotalTickets</td>
+                                <td><strong>@ev.TicketPrice.ToString("C")</strong></td>
+                                <td>
+                                    <span class="status-badge @(ev.Status == EventTicketing.Models.EventStatus.Active ? "status-active" : "status-inactive")">
+                                        @ev.Status
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <a asp-area="Organizer" asp-controller="Event" asp-action="Edit" asp-route-id="@ev.EventId" class="btn btn-action btn-edit me-2">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <form asp-area="Organizer" asp-controller="Event" asp-action="Delete" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@ev.EventId" />
+                                        <button type="submit" class="btn btn-action btn-delete" onclick="return confirm('Delete \" @ev.Title\"?');">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h5>No Events Found</h5>
+                <p>Start by creating your first event using the form above.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            $('.alert-modern').fadeOut();
+        }, 5000);
+    </script>
+}
